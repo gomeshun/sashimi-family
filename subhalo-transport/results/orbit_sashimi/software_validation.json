@@ -1,0 +1,51 @@
+{
+  "release": "0.5.0",
+  "main_suite": {
+    "command": "python -m pytest -q",
+    "passed": 196,
+    "failed": 0,
+    "wall_s": 10.2
+  },
+  "targeted_suite": {
+    "passed": 32,
+    "failed": 0,
+    "wall_s": 2.12
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "conserved_count_relative_error": 1.2786909536233357e-14,
+  "peak_constraint": {
+    "maximum_enclosed_peak_mass_fraction": 1.0000000000000027,
+    "violating_components_above_roundoff": 0,
+    "criterion": "Vmax**2*rmax/G <= total retained mass, preserved by full-profile homology"
+  },
+  "independence_scope": "Own EPS initial source and orbital responses; tests guard against evolved-reference-field access and source-time mass-evolution calls; native SASHIMI exists only in comparison benchmarks.",
+  "portable_extraction_check": {
+    "passed": 196,
+    "failed": 0,
+    "wall_s": 9.63,
+    "command": "PYTHONPATH=src python -m pytest -q",
+    "scope": "Separately extracted archive; source code and all tests unchanged in final metadata-only repack"
+  },
+  "warning": "One external anyio pytest plugin deprecation; all tests passed.",
+  "portable_cli": {
+    "status": "passed",
+    "interpolation": "transport",
+    "source_cells": 14976,
+    "response_components": 93188,
+    "outcome_counts": {
+      "surviving": 10752.859388550834,
+      "merged": 392.59511266418525,
+      "disrupted": 234.86784104609626,
+      "unresolved": 0.0
+    },
+    "bound_mass_msun": 27034442136.46594,
+    "numerical_checks": {
+      "maximum_injected_column_sum_error": 4.440892098500626e-16,
+      "maximum_peak_mass_fraction": 1.0000000000000027,
+      "maximum_marginal_count_difference": 2.7284841053187847e-11,
+      "terminal_count_sum_difference": 1.0913936421275139e-11
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "reference": "SASHIMI-C native public subhalo_properties_calc",
+  "repository": "https://github.com/shinichiroando/sashimi-c",
+  "commit": "7a42a167fdbb91ad92a32285ce6de97280f34fc5",
+  "source_sha256": {
+    "sashimi_c.py": "5bb81da8f92454b0c3436231b599562cd789ac9594da8e82ad4b45c5edad1cd6",
+    "picard_tidal_stripping.py": "fd184384e324723edd8ddefbe45174c755f307f647c26c36fd2cd4c70fc7cf70"
+  },
+  "config": {
+    "M0_msun": 1000000000000.0,
+    "redshift": 0.0,
+    "dz": 0.1,
+    "zmax": 4.0,
+    "N_ma": 128,
+    "N_herm": 3,
+    "N_hermNa": 40,
+    "sigmalogc": 0.128,
+    "logmamin": 6.0,
+    "logmamax": 10.0,
+    "Na_model": 3,
+    "ct_th": 0.0,
+    "profile_change": true,
+    "M0_at_redshift": false,
+    "method": "picard_table"
+  },
+  "cosmology": {
+    "omega_m": 0.315,
+    "omega_b": 0.049,
+    "h": 0.674,
+    "variance": "Ludlow analytic fit; prompt_cusps=False"
+  },
+  "G_kpc_kms2_msun": 4.299517044718082e-06,
+  "seconds_per_gyr": 3.15576e+16,
+  "grid_shape_z_concentration_mass": [
+    40,
+    3,
+    128
+  ],
+  "timing": {
+    "samples_s": [
+      0.06274939899958554,
+      0.04887681100080954,
+      0.051426556001388235,
+      0.04161019599996507,
+      0.04307683600200107,
+      0.04147263900085818,
+      0.041264937000960344
+    ],
+    "median_s": 0.04307683600200107,
+    "min_s": 0.041264937000960344,
+    "reference_module_import_s": 0.4472715500014601,
+    "first_fresh_model_s": 0.06274939899958554,
+    "subsequent_fresh_model_median_s": 0.04234351600098307,
+    "reference_import_plus_first_s": 0.5100209490010457,
+    "scope": "each sample: fresh native model + EPS source + stripping + concentration + structure; excludes module import, diagnostic export and IO",
+    "initialization_scope": "reference import plus first excludes Python startup and this bridge's NumPy import; dependency modules already imported by the caller can shorten import time"
+  },
+  "population": {
+    "quadrature_cells": 15360,
+    "injected_number": 11933.487892644338,
+    "surviving_number": 11933.487892644338,
+    "bound_mass_msun": 42216016347.63439
+  },
+  "conventions": {
+    "source": "m200 at accretion; weights are expected counts per host, not realized objects",
+    "initial_bound_mass": "Mvir converted from m200 before stripping",
+    "host_anchor": "M200 at z=0; Mzzi(M0,z,0) history, converted to Mvir for stripping",
+    "flatten_order": "z_acc, concentration Hermite node, m200",
+    "native_peak": "rmax=2.163rs and vmax=sqrt(4piG rho_s/4.625)rs; ignores whether rt lies below that peak",
+    "physical_peak": "true peak of the sharp truncated NFW profile with exact mass closure; this is an explicit derived convention",
+    "survival": "native ct > requested threshold; default0 and legacy0.77 both exported",
+    "spatial_scope": "The native catalogue has no radius coordinate; comparisons must declare all-orbit versus inside-current-Rvir selection"
+  },
+  "definition_diagnostics": {
+    "weight_fraction_with_ct_exact_below_nfw_peak": 0.00037462171513648053,
+    "weight_fraction_removed_by_ct077": 0.0,
+    "max_native_ct_mass_closure_relative_error": 0.00011540958068523288
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "common_support": {
+    "requested_z_min": 0.2,
+    "requested_z_max": 4.0,
+    "actual_z_min": 0.2,
+    "actual_z_max": 4.0,
+    "redshift_nodes": 39,
+    "mass_nodes": 128,
+    "selected_cells": 14976,
+    "m200_min_msun": 1000000.0,
+    "m200_max_msun": 10000000000.0,
+    "number": 11380.322342261152,
+    "accreted_mvir_mass_msun": 219754489856.96262,
+    "surviving_number": 11380.322342261152,
+    "surviving_bound_mass_msun": 33579717081.9149,
+    "weight_rule": "Na/(1+z), normalized to double-Simpson integral on selected z nodes in log(m200),log(1+z); unchanged concentration Hermite weights",
+    "native_arrays": "all native cells, physical outputs, and original weight are retained"
+  }
+}

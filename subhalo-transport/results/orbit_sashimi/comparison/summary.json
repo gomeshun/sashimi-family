@@ -1,0 +1,4130 @@
+{
+  "source_parameters": {
+    "host_m200_msun": 1000000000000.0,
+    "z_obs": 0.0,
+    "z_min": 0.2,
+    "z_max": 4.0,
+    "dz": 0.1,
+    "n_mass": 128,
+    "logm_min": 6.0,
+    "logm_max": 10.0,
+    "n_concentration": 3,
+    "sigma_logc": 0.128,
+    "n_herm_eps": 40
+  },
+  "source_validation_maximum_relative_errors": {
+    "m200_acc_msun": 0.0,
+    "mvir_acc_msun": 2.0204215702848107e-15,
+    "z_acc": 0.0,
+    "rs_acc_kpc": 2.59532159357521e-15,
+    "rhos_acc_msun_kpc3": 6.519482752708632e-15,
+    "weight": 3.4126956566092092e-15
+  },
+  "reference_metadata": {
+    "reference": "SASHIMI-C native public subhalo_properties_calc",
+    "repository": "https://github.com/shinichiroando/sashimi-c",
+    "commit": "7a42a167fdbb91ad92a32285ce6de97280f34fc5",
+    "source_sha256": {
+      "sashimi_c.py": "5bb81da8f92454b0c3436231b599562cd789ac9594da8e82ad4b45c5edad1cd6",
+      "picard_tidal_stripping.py": "fd184384e324723edd8ddefbe45174c755f307f647c26c36fd2cd4c70fc7cf70"
+    },
+    "config": {
+      "M0_msun": 1000000000000.0,
+      "redshift": 0.0,
+      "dz": 0.1,
+      "zmax": 4.0,
+      "N_ma": 128,
+      "N_herm": 3,
+      "N_hermNa": 40,
+      "sigmalogc": 0.128,
+      "logmamin": 6.0,
+      "logmamax": 10.0,
+      "Na_model": 3,
+      "ct_th": 0.0,
+      "profile_change": true,
+      "M0_at_redshift": false,
+      "method": "picard_table"
+    },
+    "cosmology": {
+      "omega_m": 0.315,
+      "omega_b": 0.049,
+      "h": 0.674,
+      "variance": "Ludlow analytic fit; prompt_cusps=False"
+    },
+    "G_kpc_kms2_msun": 4.299517044718082e-06,
+    "seconds_per_gyr": 3.15576e+16,
+    "grid_shape_z_concentration_mass": [
+      40,
+      3,
+      128
+    ],
+    "timing": {
+      "samples_s": [
+        0.06274939899958554,
+        0.04887681100080954,
+        0.051426556001388235,
+        0.04161019599996507,
+        0.04307683600200107,
+        0.04147263900085818,
+        0.041264937000960344
+      ],
+      "median_s": 0.04307683600200107,
+      "min_s": 0.041264937000960344,
+      "reference_module_import_s": 0.4472715500014601,
+      "first_fresh_model_s": 0.06274939899958554,
+      "subsequent_fresh_model_median_s": 0.04234351600098307,
+      "reference_import_plus_first_s": 0.5100209490010457,
+      "scope": "each sample: fresh native model + EPS source + stripping + concentration + structure; excludes module import, diagnostic export and IO",
+      "initialization_scope": "reference import plus first excludes Python startup and this bridge's NumPy import; dependency modules already imported by the caller can shorten import time"
+    },
+    "population": {
+      "quadrature_cells": 15360,
+      "injected_number": 11933.487892644338,
+      "surviving_number": 11933.487892644338,
+      "bound_mass_msun": 42216016347.63439
+    },
+    "conventions": {
+      "source": "m200 at accretion; weights are expected counts per host, not realized objects",
+      "initial_bound_mass": "Mvir converted from m200 before stripping",
+      "host_anchor": "M200 at z=0; Mzzi(M0,z,0) history, converted to Mvir for stripping",
+      "flatten_order": "z_acc, concentration Hermite node, m200",
+      "native_peak": "rmax=2.163rs and vmax=sqrt(4piG rho_s/4.625)rs; ignores whether rt lies below that peak",
+      "physical_peak": "true peak of the sharp truncated NFW profile with exact mass closure; this is an explicit derived convention",
+      "survival": "native ct > requested threshold; default0 and legacy0.77 both exported",
+      "spatial_scope": "The native catalogue has no radius coordinate; comparisons must declare all-orbit versus inside-current-Rvir selection"
+    },
+    "definition_diagnostics": {
+      "weight_fraction_with_ct_exact_below_nfw_peak": 0.00037462171513648053,
+      "weight_fraction_removed_by_ct077": 0.0,
+      "max_native_ct_mass_closure_relative_error": 0.00011540958068523288
+    },
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "common_support": {
+      "requested_z_min": 0.2,
+      "requested_z_max": 4.0,
+      "actual_z_min": 0.2,
+      "actual_z_max": 4.0,
+      "redshift_nodes": 39,
+      "mass_nodes": 128,
+      "selected_cells": 14976,
+      "m200_min_msun": 1000000.0,
+      "m200_max_msun": 10000000000.0,
+      "number": 11380.322342261152,
+      "accreted_mvir_mass_msun": 219754489856.96262,
+      "surviving_number": 11380.322342261152,
+      "surviving_bound_mass_msun": 33579717081.9149,
+      "weight_rule": "Na/(1+z), normalized to double-Simpson integral on selected z nodes in log(m200),log(1+z); unchanged concentration Hermite weights",
+      "native_arrays": "all native cells, physical outputs, and original weight are retained"
+    }
+  },
+  "bank_configuration": {
+    "host_m200_msun": 1000000000000.0,
+    "z_obs": 0.0,
+    "host_mode": "growing",
+    "cosmology": {
+      "omega_m": 0.315,
+      "omega_b": 0.049,
+      "h": 0.674
+    },
+    "physics": {
+      "structure_model": "shells",
+      "dynamical_friction": true,
+      "coulomb_log": 1.3,
+      "extended_friction": true,
+      "tidal_stripping": true,
+      "stripping_efficiency": 3.0,
+      "tidal_heating": true,
+      "heating_efficiency": 5.3,
+      "adiabatic_index": 1.5,
+      "heating_memory_decay": 1.0,
+      "merger_radius_fraction": 0.01,
+      "merger_radius_kpc": 0.0,
+      "disruption_density_fraction": 0.001,
+      "resolution_mass_fraction": 1e-06,
+      "resolution_mass_msun": 0.0,
+      "maximum_expansion": 1000000.0,
+      "satellite_force_fraction": 1.0,
+      "recoil_correction": false,
+      "promote_at_tidal_boundary": true
+    },
+    "integration": {
+      "rtol": 2e-06,
+      "atol": 1e-09,
+      "max_step": 0.1
+    },
+    "axes": {
+      "z_acc": [
+        0.2,
+        0.3,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "concentration": [
+        2.3,
+        3.7,
+        6.0,
+        10.0,
+        16.0,
+        27.0,
+        45.0
+      ],
+      "mass_ratio": [
+        0.0,
+        0.001,
+        0.01,
+        0.15
+      ],
+      "eta": [
+        0.04691007703066802,
+        0.23076534494715845,
+        0.5,
+        0.7692346550528415,
+        0.9530899229693319
+      ]
+    },
+    "eta_weights": [
+      0.03177866312878996,
+      0.25488800353787666,
+      0.42666666666666664,
+      0.2548880035378768,
+      0.031778663128790005
+    ],
+    "orbit_prior": "Beta(2,2) circularity; speed Vvir at infall Rvir; inward radial component",
+    "mass_scaling": "exact for DF-off at fixed concentration and accretion epoch; mass-ratio dependence retained for DF",
+    "position_angles": "isotropic orientation in a spherical host; stored radial distribution suffices",
+    "response_function_sha256": "491c5eb65c9cdaf818f5ae41e31a2d9665906792cfd248df5f4132c8d19c965e",
+    "source_sha256": {
+      "orbital.py": "9cd2faf81ae0404d88169a61cc96cbe8c428cad0a562b921fb6603b45d7a1d16",
+      "orbital_profiles.py": "74c0e04780e3f70718414325eba286d6d96ae8a09a676ead8fb4bbe7339ba91a",
+      "orbital_shells.py": "4a07ce964fd46504f8b1b3efd7603fc1dccaad415d6526cb3bd39be32404c715",
+      "orbital_structure.py": "dbb890f0cebf2910dfa8a2a682c0080ef731dd6b9c59aa2599249eef61f5a1cf",
+      "cosmological_host.py": "5713d711c6e02cc374a67935cfda447ea9f99f810ece10f9da37f002cfdd0e8b",
+      "cosmological.py": "285c8fba1fbfffd54a831b9c33692a49c3cadeb6070664f0e404d388180f94be"
+    },
+    "fingerprint": "8729c84ab6dd20fa70b06f0f1d9c633cd01d52a25ded376c728ee3bfdbe1427d"
+  },
+  "physical_mass_loss": "each model's original independent prescription; no fitted matching or mass substitution",
+  "interpolation": "transport",
+  "response_interpolation": "positive corner profiles in physical homology coordinates; optional log-observable barycenter within each source/eta/terminal state",
+  "common_observables": "actual Vmax,rmax of finite retained profiles; common physical G",
+  "rvir_observation_kpc": 276.9995400568999,
+  "source_one_call_s": 0.028737485001329333,
+  "projection_one_call_s": 0.3962559589999728,
+  "reference": [
+    {
+      "minimum_mass_msun": 0.0,
+      "number": 11380.322342261152,
+      "bound_mass_msun": 33579717081.91491,
+      "vmax_quantiles_km_s": [
+        1.3214167023842578,
+        1.8961831396998619,
+        2.9323066829763937
+      ],
+      "rmax_quantiles_kpc": [
+        0.05793312308878286,
+        0.11644112900989084,
+        0.2381152857596083
+      ]
+    },
+    {
+      "minimum_mass_msun": 10000.0,
+      "number": 11344.061306508711,
+      "bound_mass_msun": 33579386822.75529,
+      "vmax_quantiles_km_s": [
+        1.3274032363752295,
+        1.8980319627658573,
+        2.93380775534671
+      ],
+      "rmax_quantiles_kpc": [
+        0.05839511987711351,
+        0.11695898840452709,
+        0.23836847126083652
+      ]
+    },
+    {
+      "minimum_mass_msun": 100000.0,
+      "number": 8081.125062470192,
+      "bound_mass_msun": 33420455350.344368,
+      "vmax_quantiles_km_s": [
+        1.7139777587246123,
+        2.1761301354996063,
+        3.331593048195699
+      ],
+      "rmax_quantiles_kpc": [
+        0.09261879718293137,
+        0.15345825666539087,
+        0.281385659533004
+      ]
+    },
+    {
+      "minimum_mass_msun": 1000000.0,
+      "number": 2294.150856117793,
+      "bound_mass_msun": 31198732313.30669,
+      "vmax_quantiles_km_s": [
+        2.630730281980083,
+        3.450290360170421,
+        5.363571894788484
+      ],
+      "rmax_quantiles_kpc": [
+        0.20586912581698993,
+        0.2773465181036922,
+        0.48791404259403065
+      ]
+    },
+    {
+      "minimum_mass_msun": 10000000.0,
+      "number": 316.8234476507872,
+      "bound_mass_msun": 25909088330.525433,
+      "vmax_quantiles_km_s": [
+        5.572828407741555,
+        7.325081378984602,
+        11.36170186819795
+      ],
+      "rmax_quantiles_kpc": [
+        0.4874053389889556,
+        0.6627197586093796,
+        1.1647149634141372
+      ]
+    },
+    {
+      "minimum_mass_msun": 100000000.0,
+      "number": 43.38763547525109,
+      "bound_mass_msun": 18493470718.573765,
+      "vmax_quantiles_km_s": [
+        11.616894508146203,
+        14.963384254643216,
+        20.938335301253595
+      ],
+      "rmax_quantiles_kpc": [
+        1.1605534685453767,
+        1.5425598169911439,
+        2.5743712901046156
+      ]
+    },
+    {
+      "minimum_mass_msun": 1000000000.0,
+      "number": 3.953737091864881,
+      "bound_mass_msun": 7929092082.195079,
+      "vmax_quantiles_km_s": [
+        22.713386855115143,
+        26.705429549563988,
+        31.52474464155864
+      ],
+      "rmax_quantiles_kpc": [
+        2.764225971233581,
+        3.4107825695520826,
+        5.076922582055821
+      ]
+    }
+  ],
+  "models": {
+    "full": {
+      "abundances": [
+        {
+          "minimum_mass_msun": 0.0,
+          "number": 10752.85938855086,
+          "bound_mass_msun": 27034442136.46603,
+          "vmax_quantiles_km_s": [
+            1.0922567441638622,
+            2.035801307361812,
+            3.1765715022278322
+          ],
+          "rmax_quantiles_kpc": [
+            0.03195651037107382,
+            0.10398066747330638,
+            0.23424152948037041
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000.0,
+          "number": 9446.403360065366,
+          "bound_mass_msun": 27028982223.709293,
+          "vmax_quantiles_km_s": [
+            1.406372289435202,
+            2.164095049353508,
+            3.331351543160717
+          ],
+          "rmax_quantiles_kpc": [
+            0.048669965769900805,
+            0.12084986891315153,
+            0.24782030286850765
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000.0,
+          "number": 6857.0035881320555,
+          "bound_mass_msun": 26917122108.447433,
+          "vmax_quantiles_km_s": [
+            1.9173189058437075,
+            2.479917268906148,
+            3.7403839880099485
+          ],
+          "rmax_quantiles_kpc": [
+            0.09482017133262878,
+            0.16077425973838533,
+            0.28542258436847096
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000.0,
+          "number": 2092.9731474291307,
+          "bound_mass_msun": 24954399950.406548,
+          "vmax_quantiles_km_s": [
+            2.866463167926579,
+            3.7400032813225565,
+            5.764104440530367
+          ],
+          "rmax_quantiles_kpc": [
+            0.19914821037387953,
+            0.28426551514680254,
+            0.4619035323387724
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000000.0,
+          "number": 271.0593409524104,
+          "bound_mass_msun": 20089641692.348064,
+          "vmax_quantiles_km_s": [
+            6.027659023141894,
+            7.857691794562247,
+            11.966225048784203
+          ],
+          "rmax_quantiles_kpc": [
+            0.45456955856481857,
+            0.6532970910554738,
+            1.0601747464182854
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000000.0,
+          "number": 34.21693891366653,
+          "bound_mass_msun": 13724643791.470463,
+          "vmax_quantiles_km_s": [
+            12.476998762545987,
+            15.920176391081919,
+            22.283016344686455
+          ],
+          "rmax_quantiles_kpc": [
+            1.0470638408960096,
+            1.489560311541279,
+            2.29711146390939
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000000.0,
+          "number": 2.7789387418650104,
+          "bound_mass_msun": 5386706361.477217,
+          "vmax_quantiles_km_s": [
+            24.5850758843305,
+            28.763684274131343,
+            34.27733522693169
+          ],
+          "rmax_quantiles_kpc": [
+            2.4863390920965487,
+            3.322519037703828,
+            4.414414339522254
+          ]
+        }
+      ],
+      "comparison": {
+        "schema_version": 1,
+        "reference_totals": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 11380.322342261152,
+          "removed_number": 0.0,
+          "bound_mass_msun": 33579717081.914898
+        },
+        "model_totals": {
+          "represented_number": 11380.32234226114,
+          "surviving_number": 10752.85938855086,
+          "removed_number": 627.4629537102824,
+          "bound_mass_msun": 27034442136.466034
+        },
+        "reference_positive_weight_rows": 14976,
+        "model_positive_weight_rows": 60217,
+        "injected_number_relative_difference": -9.590182152175009e-16,
+        "normalization": "absolute expected number per host; conditional-shape statistics separately normalize surviving selections",
+        "histogram_convention": "left-closed right-open; last edge belongs to overflow; both tails retained on every axis",
+        "marginalization": "positions, velocities and host-centric radii are integrated out by summing expected number weights",
+        "selection": "each final bound-mass threshold is applied separately to each model's final mass",
+        "quantile_interpretation": "weighted 16/50/84 percentiles of the predicted population, not statistical error bars",
+        "empty_support_warning": "empty-bin fractions and fine-bin shape distances are sensitive to deterministic quadrature resolution",
+        "selections": [
+          {
+            "index": 0,
+            "minimum_final_mass_msun": 0.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 11380.322342261152,
+              "removed_number": 0.0,
+              "bound_mass_msun": 33579717081.914898
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 10752.85938855086,
+              "removed_number": 627.4629537102824,
+              "bound_mass_msun": 27034442136.466034
+            },
+            "mass_histogram": {
+              "reference_number": 11380.322342261146,
+              "model_number": 10752.859388550856,
+              "number_ratio": 0.9448642195853988,
+              "absolute_l1_counts": 3458.7832750040047,
+              "l1_per_reference_surviving_number": 0.3039266526010178,
+              "l1_per_reference_injected_number": 0.30392665260101764,
+              "model_number_in_reference_empty_bins_fraction": 0.08466612270581858,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.13365988475722004,
+              "shape_hellinger": 0.23835713909995032,
+              "shape_jensen_shannon_nats": 0.042945706583805934
+            },
+            "joint_histogram": {
+              "reference_number": 11380.32234226115,
+              "model_number": 10752.85938855086,
+              "number_ratio": 0.9448642195853989,
+              "absolute_l1_counts": 5763.8900822839205,
+              "l1_per_reference_surviving_number": 0.5064786311789738,
+              "l1_per_reference_injected_number": 0.5064786311789737,
+              "model_number_in_reference_empty_bins_fraction": 0.08806723210756114,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.2636772321223936,
+              "shape_hellinger": 0.3097314877506464,
+              "shape_jensen_shannon_nats": 0.08011015819802503
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1421.0024295430446,
+              "cdf_supremum_per_reference_surviving_number": 0.12486486646042633,
+              "cdf_supremum_per_reference_injected_number": 0.1248648664604263,
+              "conditional_shape_ks": 0.13511921597395563,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1294.2596061997656,
+              "cdf_supremum_per_reference_surviving_number": 0.11372785122206036,
+              "cdf_supremum_per_reference_injected_number": 0.11372785122206035,
+              "conditional_shape_ks": 0.11035404961674472,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1678.3074777877878,
+              "cdf_supremum_per_reference_surviving_number": 0.14747451146927054,
+              "cdf_supremum_per_reference_injected_number": 0.14747451146927051,
+              "conditional_shape_ks": 0.16093509020538344,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.13365988475722004
+          },
+          {
+            "index": 1,
+            "minimum_final_mass_msun": 1000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 2294.150856117793,
+              "removed_number": 9086.171486143357,
+              "bound_mass_msun": 31198732313.30669
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 2092.9731474291307,
+              "removed_number": 9287.349194832012,
+              "bound_mass_msun": 24954399950.406548
+            },
+            "mass_histogram": {
+              "reference_number": 2294.150856117793,
+              "model_number": 2092.97314742913,
+              "number_ratio": 0.912308422023694,
+              "absolute_l1_counts": 201.1777086886626,
+              "l1_per_reference_surviving_number": 0.08769157797630599,
+              "l1_per_reference_injected_number": 0.017677681056676525,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.011674428915358337,
+              "shape_hellinger": 0.011990444961598325,
+              "shape_jensen_shannon_nats": 0.0001437132036353182
+            },
+            "joint_histogram": {
+              "reference_number": 2294.1508561177925,
+              "model_number": 2092.9731474291307,
+              "number_ratio": 0.9123084220236943,
+              "absolute_l1_counts": 826.1135165537216,
+              "l1_per_reference_surviving_number": 0.36009555097509466,
+              "l1_per_reference_injected_number": 0.07259139870633766,
+              "model_number_in_reference_empty_bins_fraction": 0.0009340208717726721,
+              "reference_number_in_model_empty_bins_fraction": 0.007456556627077538,
+              "shape_total_variation": 0.1934176451440554,
+              "shape_hellinger": 0.22518511023307933,
+              "shape_jensen_shannon_nats": 0.046699667933905314
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 201.18760507879688,
+              "cdf_supremum_per_reference_surviving_number": 0.08769589172494545,
+              "cdf_supremum_per_reference_injected_number": 0.017678550662109188,
+              "conditional_shape_ks": 0.016610367514918,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 321.7697725110821,
+              "cdf_supremum_per_reference_surviving_number": 0.1402565884684616,
+              "cdf_supremum_per_reference_injected_number": 0.02827422306977904,
+              "conditional_shape_ks": 0.11324323986310245,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 234.59706102646874,
+              "cdf_supremum_per_reference_surviving_number": 0.10225877709866843,
+              "cdf_supremum_per_reference_injected_number": 0.02061427207165177,
+              "conditional_shape_ks": 0.07523298172029225,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.01167442891535836
+          },
+          {
+            "index": 2,
+            "minimum_final_mass_msun": 100000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 43.38763547525109,
+              "removed_number": 11336.934706785898,
+              "bound_mass_msun": 18493470718.573765
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 34.21693891366653,
+              "removed_number": 11346.105403347476,
+              "bound_mass_msun": 13724643791.470465
+            },
+            "mass_histogram": {
+              "reference_number": 43.3876354752511,
+              "model_number": 34.216938913666546,
+              "number_ratio": 0.788633409930448,
+              "absolute_l1_counts": 9.170696561584553,
+              "l1_per_reference_surviving_number": 0.21136659006955202,
+              "l1_per_reference_injected_number": 0.0008058380321556367,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.0156075310375711,
+              "shape_hellinger": 0.017093567475224728,
+              "shape_jensen_shannon_nats": 0.00029185697534236596
+            },
+            "joint_histogram": {
+              "reference_number": 43.387635475251095,
+              "model_number": 34.216938913666525,
+              "number_ratio": 0.7886334099304475,
+              "absolute_l1_counts": 16.056309988849232,
+              "l1_per_reference_surviving_number": 0.370066490440761,
+              "l1_per_reference_injected_number": 0.0014108835853641568,
+              "model_number_in_reference_empty_bins_fraction": 0.00297349888522038,
+              "reference_number_in_model_empty_bins_fraction": 0.006042765905923127,
+              "shape_total_variation": 0.18600753986514207,
+              "shape_hellinger": 0.1990679516001348,
+              "shape_jensen_shannon_nats": 0.03715426298482084
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 9.18059295173871,
+              "cdf_supremum_per_reference_surviving_number": 0.21159468247527452,
+              "cdf_supremum_per_reference_injected_number": 0.0008067076375900458,
+              "conditional_shape_ks": 0.02046314110673214,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 9.547103842830275,
+              "cdf_supremum_per_reference_surviving_number": 0.2200420405088928,
+              "cdf_supremum_per_reference_injected_number": 0.0008389133062933405,
+              "conditional_shape_ks": 0.10107335975249154,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 9.171088403541994,
+              "cdf_supremum_per_reference_surviving_number": 0.21137562125904075,
+              "cdf_supremum_per_reference_injected_number": 0.0008058724636897933,
+              "conditional_shape_ks": 0.08491166980586673,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.015607531037571176
+          }
+        ]
+      }
+    },
+    "mixture_interpolation_diagnostic": {
+      "abundances": [
+        {
+          "minimum_mass_msun": 0.0,
+          "number": 10752.859388550858,
+          "bound_mass_msun": 28281891096.983948,
+          "vmax_quantiles_km_s": [
+            1.0580557165297593,
+            2.046214017914038,
+            3.2011836417463306
+          ],
+          "rmax_quantiles_kpc": [
+            0.029537140079066118,
+            0.10827779530956445,
+            0.24297724867070988
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000.0,
+          "number": 9317.840509461246,
+          "bound_mass_msun": 28275798298.261303,
+          "vmax_quantiles_km_s": [
+            1.4617024805556034,
+            2.195817178852511,
+            3.371489252651669
+          ],
+          "rmax_quantiles_kpc": [
+            0.052135603735220845,
+            0.12918732379953654,
+            0.25820325358166885
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000.0,
+          "number": 6901.050107331044,
+          "bound_mass_msun": 28167737831.14894,
+          "vmax_quantiles_km_s": [
+            1.9320876630067934,
+            2.486913536098385,
+            3.7612621395553103
+          ],
+          "rmax_quantiles_kpc": [
+            0.09299217488242614,
+            0.16193481843180316,
+            0.2936692638849835
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000.0,
+          "number": 2156.60419226868,
+          "bound_mass_msun": 26186810593.37602,
+          "vmax_quantiles_km_s": [
+            2.8454351525967625,
+            3.7216854490102773,
+            5.739042360383862
+          ],
+          "rmax_quantiles_kpc": [
+            0.2012980061784564,
+            0.28953271284363197,
+            0.47441668772307694
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000000.0,
+          "number": 280.20943632760117,
+          "bound_mass_msun": 21172955297.28219,
+          "vmax_quantiles_km_s": [
+            5.964907292832919,
+            7.821495047014162,
+            11.918090715133477
+          ],
+          "rmax_quantiles_kpc": [
+            0.4588771047839869,
+            0.6678072932789973,
+            1.0883672368584105
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000000.0,
+          "number": 35.395712121228705,
+          "bound_mass_msun": 14582122212.532314,
+          "vmax_quantiles_km_s": [
+            12.411386302885854,
+            15.867203130383135,
+            22.426889613379416
+          ],
+          "rmax_quantiles_kpc": [
+            1.059088691915359,
+            1.5308815047703188,
+            2.3701216232268347
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000000.0,
+          "number": 2.9813614508068067,
+          "bound_mass_msun": 5906883911.349114,
+          "vmax_quantiles_km_s": [
+            24.301991706795764,
+            28.83056181415028,
+            34.81977086843899
+          ],
+          "rmax_quantiles_kpc": [
+            2.4511316284282505,
+            3.4163895245499902,
+            4.577323266825207
+          ]
+        }
+      ],
+      "comparison": {
+        "schema_version": 1,
+        "reference_totals": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 11380.322342261152,
+          "removed_number": 0.0,
+          "bound_mass_msun": 33579717081.914898
+        },
+        "model_totals": {
+          "represented_number": 11380.32234226114,
+          "surviving_number": 10752.859388550858,
+          "removed_number": 627.4629537102824,
+          "bound_mass_msun": 28281891096.98395
+        },
+        "reference_positive_weight_rows": 14976,
+        "model_positive_weight_rows": 390781,
+        "injected_number_relative_difference": -9.590182152175009e-16,
+        "normalization": "absolute expected number per host; conditional-shape statistics separately normalize surviving selections",
+        "histogram_convention": "left-closed right-open; last edge belongs to overflow; both tails retained on every axis",
+        "marginalization": "positions, velocities and host-centric radii are integrated out by summing expected number weights",
+        "selection": "each final bound-mass threshold is applied separately to each model's final mass",
+        "quantile_interpretation": "weighted 16/50/84 percentiles of the predicted population, not statistical error bars",
+        "empty_support_warning": "empty-bin fractions and fine-bin shape distances are sensitive to deterministic quadrature resolution",
+        "selections": [
+          {
+            "index": 0,
+            "minimum_final_mass_msun": 0.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 11380.322342261152,
+              "removed_number": 0.0,
+              "bound_mass_msun": 33579717081.914898
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 10752.859388550858,
+              "removed_number": 627.4629537102824,
+              "bound_mass_msun": 28281891096.98395
+            },
+            "mass_histogram": {
+              "reference_number": 11380.322342261146,
+              "model_number": 10752.859388550849,
+              "number_ratio": 0.9448642195853982,
+              "absolute_l1_counts": 3673.3883610017533,
+              "l1_per_reference_surviving_number": 0.3227842103699051,
+              "l1_per_reference_injected_number": 0.32278421036990496,
+              "model_number_in_reference_empty_bins_fraction": 0.08958167243757324,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.14592499619230373,
+              "shape_hellinger": 0.2510140968593113,
+              "shape_jensen_shannon_nats": 0.048022889497864235
+            },
+            "joint_histogram": {
+              "reference_number": 11380.32234226115,
+              "model_number": 10752.859388550854,
+              "number_ratio": 0.9448642195853983,
+              "absolute_l1_counts": 6569.361668639991,
+              "l1_per_reference_surviving_number": 0.5772562033892906,
+              "l1_per_reference_injected_number": 0.5772562033892905,
+              "model_number_in_reference_empty_bins_fraction": 0.09178017883888492,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.2972728062291291,
+              "shape_hellinger": 0.3265944078195022,
+              "shape_jensen_shannon_nats": 0.08968005221039907
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1536.818860588789,
+              "cdf_supremum_per_reference_surviving_number": 0.13504176897360531,
+              "cdf_supremum_per_reference_injected_number": 0.1350417689736053,
+              "conditional_shape_ks": 0.14449891092556735,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1373.104972527748,
+              "cdf_supremum_per_reference_surviving_number": 0.12065607029676864,
+              "cdf_supremum_per_reference_injected_number": 0.12065607029676861,
+              "conditional_shape_ks": 0.12298494346782296,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1750.2976361175413,
+              "cdf_supremum_per_reference_surviving_number": 0.15380035674541145,
+              "cdf_supremum_per_reference_injected_number": 0.15380035674541143,
+              "conditional_shape_ks": 0.16603108084374915,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.14363886235950532
+          },
+          {
+            "index": 1,
+            "minimum_final_mass_msun": 1000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 2294.150856117793,
+              "removed_number": 9086.171486143357,
+              "bound_mass_msun": 31198732313.30669
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 2156.60419226868,
+              "removed_number": 9223.71814999246,
+              "bound_mass_msun": 26186810593.376015
+            },
+            "mass_histogram": {
+              "reference_number": 2294.150856117793,
+              "model_number": 2156.6041922686713,
+              "number_ratio": 0.9400446298104909,
+              "absolute_l1_counts": 137.54666384912215,
+              "l1_per_reference_surviving_number": 0.05995537018950938,
+              "l1_per_reference_injected_number": 0.012086359218344694,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.01024272294886047,
+              "shape_hellinger": 0.010804834521262734,
+              "shape_jensen_shannon_nats": 0.00011671095813225508
+            },
+            "joint_histogram": {
+              "reference_number": 2294.1508561177925,
+              "model_number": 2156.6041922686795,
+              "number_ratio": 0.9400446298104946,
+              "absolute_l1_counts": 847.9710093709059,
+              "l1_per_reference_surviving_number": 0.3696230381317902,
+              "l1_per_reference_injected_number": 0.07451203787277108,
+              "model_number_in_reference_empty_bins_fraction": 0.00159498099270453,
+              "reference_number_in_model_empty_bins_fraction": 0.003084256447597357,
+              "shape_total_variation": 0.2026931156950555,
+              "shape_hellinger": 0.25673864309228667,
+              "shape_jensen_shannon_nats": 0.05976583254339311
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 137.5576437651098,
+              "cdf_supremum_per_reference_surviving_number": 0.05996015623745316,
+              "cdf_supremum_per_reference_injected_number": 0.012087324034248621,
+              "conditional_shape_ks": 0.017396353136654528,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 282.04492916454865,
+              "cdf_supremum_per_reference_surviving_number": 0.12294088177001168,
+              "cdf_supremum_per_reference_injected_number": 0.024783562423110524,
+              "conditional_shape_ks": 0.10512102709283927,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 241.83848696719167,
+              "cdf_supremum_per_reference_surviving_number": 0.10541525040617229,
+              "cdf_supremum_per_reference_injected_number": 0.02125058321670886,
+              "conditional_shape_ks": 0.08591845806564458,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.010242722948860417
+          },
+          {
+            "index": 2,
+            "minimum_final_mass_msun": 100000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 43.38763547525109,
+              "removed_number": 11336.934706785898,
+              "bound_mass_msun": 18493470718.573765
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 35.395712121228705,
+              "removed_number": 11344.926630139913,
+              "bound_mass_msun": 14582122212.532314
+            },
+            "mass_histogram": {
+              "reference_number": 43.3876354752511,
+              "model_number": 35.39571212122878,
+              "number_ratio": 0.8158018231120011,
+              "absolute_l1_counts": 7.9919233540223145,
+              "l1_per_reference_surviving_number": 0.1841981768879988,
+              "l1_per_reference_injected_number": 0.0007022580831778446,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.010153821541993823,
+              "shape_hellinger": 0.011623538660190608,
+              "shape_jensen_shannon_nats": 0.00013503187829611496
+            },
+            "joint_histogram": {
+              "reference_number": 43.387635475251095,
+              "model_number": 35.3957121212287,
+              "number_ratio": 0.8158018231119992,
+              "absolute_l1_counts": 15.307238293111503,
+              "l1_per_reference_surviving_number": 0.3528018553083623,
+              "l1_per_reference_injected_number": 0.001345061926433106,
+              "model_number_in_reference_empty_bins_fraction": 0.005204183057704148,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.17780259316516173,
+              "shape_hellinger": 0.19177762645832816,
+              "shape_jensen_shannon_nats": 0.034312187749298464
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 8.002903270039894,
+              "cdf_supremum_per_reference_surviving_number": 0.18445124244221286,
+              "cdf_supremum_per_reference_injected_number": 0.0007032228990844033,
+              "conditional_shape_ks": 0.02112731792138,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 8.529198849180403,
+              "cdf_supremum_per_reference_surviving_number": 0.1965813245122698,
+              "cdf_supremum_per_reference_injected_number": 0.0007494690038354169,
+              "conditional_shape_ks": 0.09549471889105893,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 7.993281857802025,
+              "cdf_supremum_per_reference_surviving_number": 0.18422948773877074,
+              "cdf_supremum_per_reference_injected_number": 0.000702377456227118,
+              "conditional_shape_ks": 0.06308276687132341,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.010153821541993846
+          }
+        ]
+      }
+    },
+    "inside_rvir": {
+      "abundances": [
+        {
+          "minimum_mass_msun": 0.0,
+          "number": 10226.4705300209,
+          "bound_mass_msun": 25250922173.8222,
+          "vmax_quantiles_km_s": [
+            1.077654287743223,
+            2.022519715500215,
+            3.169282306534736
+          ],
+          "rmax_quantiles_kpc": [
+            0.030867935856641885,
+            0.10028146142527412,
+            0.23226605954954518
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000.0,
+          "number": 8924.482422183142,
+          "bound_mass_msun": 25245491711.49567,
+          "vmax_quantiles_km_s": [
+            1.3980332829842745,
+            2.1611592486804447,
+            3.323920538998473
+          ],
+          "rmax_quantiles_kpc": [
+            0.0476565242020216,
+            0.11817820032552236,
+            0.24691185561532716
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000.0,
+          "number": 6382.084162747467,
+          "bound_mass_msun": 25136241718.726337,
+          "vmax_quantiles_km_s": [
+            1.928475374608927,
+            2.4878088836602306,
+            3.753503445113616
+          ],
+          "rmax_quantiles_kpc": [
+            0.0932434015613051,
+            0.15993434569764592,
+            0.28598983048784254
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000.0,
+          "number": 1948.7754851152783,
+          "bound_mass_msun": 23319137850.75321,
+          "vmax_quantiles_km_s": [
+            2.8641202538837103,
+            3.7472044196713044,
+            5.777545057671455
+          ],
+          "rmax_quantiles_kpc": [
+            0.1991839765485474,
+            0.28536330257472425,
+            0.4640141530103126
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000000.0,
+          "number": 252.4746053401137,
+          "bound_mass_msun": 18791176918.46973,
+          "vmax_quantiles_km_s": [
+            6.011497060905485,
+            7.875401444903338,
+            12.01416930031178
+          ],
+          "rmax_quantiles_kpc": [
+            0.4546178993956552,
+            0.6552110307023333,
+            1.0634892625524646
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000000.0,
+          "number": 31.958649295430344,
+          "bound_mass_msun": 12867070493.816189,
+          "vmax_quantiles_km_s": [
+            12.476998762545987,
+            15.966454022225342,
+            22.349940561298432
+          ],
+          "rmax_quantiles_kpc": [
+            1.0452246398629044,
+            1.4974721042924708,
+            2.310916829876873
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000000.0,
+          "number": 2.595636960662489,
+          "bound_mass_msun": 5072987056.296389,
+          "vmax_quantiles_km_s": [
+            24.45627852247413,
+            28.763684274131343,
+            34.4211009195397
+          ],
+          "rmax_quantiles_kpc": [
+            2.4863390920965487,
+            3.3668671737325893,
+            4.487904720049561
+          ]
+        }
+      ],
+      "comparison": {
+        "schema_version": 1,
+        "reference_totals": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 11380.322342261152,
+          "removed_number": 0.0,
+          "bound_mass_msun": 33579717081.914898
+        },
+        "model_totals": {
+          "represented_number": 11380.32234226114,
+          "surviving_number": 10226.4705300209,
+          "removed_number": 1153.8518122402406,
+          "bound_mass_msun": 25250922173.82221
+        },
+        "reference_positive_weight_rows": 14976,
+        "model_positive_weight_rows": 58071,
+        "injected_number_relative_difference": -9.590182152175009e-16,
+        "normalization": "absolute expected number per host; conditional-shape statistics separately normalize surviving selections",
+        "histogram_convention": "left-closed right-open; last edge belongs to overflow; both tails retained on every axis",
+        "marginalization": "positions, velocities and host-centric radii are integrated out by summing expected number weights",
+        "selection": "each final bound-mass threshold is applied separately to each model's final mass",
+        "quantile_interpretation": "weighted 16/50/84 percentiles of the predicted population, not statistical error bars",
+        "empty_support_warning": "empty-bin fractions and fine-bin shape distances are sensitive to deterministic quadrature resolution",
+        "selections": [
+          {
+            "index": 0,
+            "minimum_final_mass_msun": 0.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 11380.322342261152,
+              "removed_number": 0.0,
+              "bound_mass_msun": 33579717081.914898
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 10226.4705300209,
+              "removed_number": 1153.8518122402406,
+              "bound_mass_msun": 25250922173.82221
+            },
+            "mass_histogram": {
+              "reference_number": 11380.322342261146,
+              "model_number": 10226.470530020899,
+              "number_ratio": 0.8986099182836512,
+              "absolute_l1_counts": 3973.055988256984,
+              "l1_per_reference_surviving_number": 0.3491162964253595,
+              "l1_per_reference_injected_number": 0.34911629642535935,
+              "model_number_in_reference_empty_bins_fraction": 0.0888758008336314,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.14171651478502492,
+              "shape_hellinger": 0.2441137633374485,
+              "shape_jensen_shannon_nats": 0.04499901963236051
+            },
+            "joint_histogram": {
+              "reference_number": 11380.32234226115,
+              "model_number": 10226.4705300209,
+              "number_ratio": 0.8986099182836511,
+              "absolute_l1_counts": 5882.910760591048,
+              "l1_per_reference_surviving_number": 0.5169370940175123,
+              "l1_per_reference_injected_number": 0.5169370940175122,
+              "model_number_in_reference_empty_bins_fraction": 0.09211352882569833,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.2708087624006232,
+              "shape_hellinger": 0.31756383196879623,
+              "shape_jensen_shannon_nats": 0.08424913538541431
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1414.9443569045568,
+              "cdf_supremum_per_reference_surviving_number": 0.12433253772172347,
+              "cdf_supremum_per_reference_injected_number": 0.12433253772172345,
+              "conditional_shape_ks": 0.1442685735805427,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1575.1742666698383,
+              "cdf_supremum_per_reference_surviving_number": 0.13841209583496453,
+              "cdf_supremum_per_reference_injected_number": 0.1384120958349645,
+              "conditional_shape_ks": 0.1163310814106614,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1655.5267465613513,
+              "cdf_supremum_per_reference_surviving_number": 0.14547274644528352,
+              "cdf_supremum_per_reference_injected_number": 0.1454727464452835,
+              "conditional_shape_ks": 0.17129182489812855,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.14171651478502495
+          },
+          {
+            "index": 1,
+            "minimum_final_mass_msun": 1000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 2294.150856117793,
+              "removed_number": 9086.171486143357,
+              "bound_mass_msun": 31198732313.30669
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 1948.7754851152783,
+              "removed_number": 9431.546857145864,
+              "bound_mass_msun": 23319137850.753204
+            },
+            "mass_histogram": {
+              "reference_number": 2294.150856117793,
+              "model_number": 1948.7754851152783,
+              "number_ratio": 0.8494539406240418,
+              "absolute_l1_counts": 345.37537100251456,
+              "l1_per_reference_surviving_number": 0.1505460593759582,
+              "l1_per_reference_injected_number": 0.03034846998313512,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.011720371236664882,
+              "shape_hellinger": 0.01195719364843969,
+              "shape_jensen_shannon_nats": 0.0001429253680455423
+            },
+            "joint_histogram": {
+              "reference_number": 2294.1508561177925,
+              "model_number": 1948.7754851152781,
+              "number_ratio": 0.8494539406240419,
+              "absolute_l1_counts": 837.810459585733,
+              "l1_per_reference_surviving_number": 0.3651941446446519,
+              "l1_per_reference_injected_number": 0.07361922047449394,
+              "model_number_in_reference_empty_bins_fraction": 0.0010031327973334552,
+              "reference_number_in_model_empty_bins_fraction": 0.007456556627077538,
+              "shape_total_variation": 0.19555143410024145,
+              "shape_hellinger": 0.23000251794503768,
+              "shape_jensen_shannon_nats": 0.04868517399750867
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 345.3852673926583,
+              "cdf_supremum_per_reference_surviving_number": 0.15055037312460176,
+              "cdf_supremum_per_reference_injected_number": 0.030349339588568617,
+              "conditional_shape_ks": 0.01654733438339767,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 390.92544204217234,
+              "cdf_supremum_per_reference_surviving_number": 0.17040093113305724,
+              "cdf_supremum_per_reference_injected_number": 0.034350999056543374,
+              "conditional_shape_ks": 0.11346166973112565,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 345.3757628444687,
+              "cdf_supremum_per_reference_surviving_number": 0.1505462301763888,
+              "cdf_supremum_per_reference_injected_number": 0.03034850441466899,
+              "conditional_shape_ks": 0.07718316401600273,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.011720371236664917
+          },
+          {
+            "index": 2,
+            "minimum_final_mass_msun": 100000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 43.38763547525109,
+              "removed_number": 11336.934706785898,
+              "bound_mass_msun": 18493470718.573765
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 31.958649295430344,
+              "removed_number": 11348.363692965711,
+              "bound_mass_msun": 12867070493.816193
+            },
+            "mass_histogram": {
+              "reference_number": 43.3876354752511,
+              "model_number": 31.95864929543037,
+              "number_ratio": 0.7365842582885167,
+              "absolute_l1_counts": 11.428986179820726,
+              "l1_per_reference_surviving_number": 0.2634157417114831,
+              "l1_per_reference_injected_number": 0.0010042761387679556,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.0156559240709243,
+              "shape_hellinger": 0.016194074155832783,
+              "shape_jensen_shannon_nats": 0.00026204182507599556
+            },
+            "joint_histogram": {
+              "reference_number": 43.387635475251095,
+              "model_number": 31.95864929543034,
+              "number_ratio": 0.7365842582885163,
+              "absolute_l1_counts": 16.978381799414166,
+              "l1_per_reference_surviving_number": 0.3913184393074121,
+              "l1_per_reference_injected_number": 0.0014919069327557148,
+              "model_number_in_reference_empty_bins_fraction": 0.003183614825986694,
+              "reference_number_in_model_empty_bins_fraction": 0.006042765905923127,
+              "shape_total_variation": 0.19067909213576417,
+              "shape_hellinger": 0.19907279664742353,
+              "shape_jensen_shannon_nats": 0.037204405970458675
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 11.43888256997494,
+              "cdf_supremum_per_reference_surviving_number": 0.26364383411720693,
+              "cdf_supremum_per_reference_injected_number": 0.0010051457442023697,
+              "conditional_shape_ks": 0.019942513320581223,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 11.697976820374759,
+              "cdf_supremum_per_reference_surviving_number": 0.269615449015364,
+              "cdf_supremum_per_reference_injected_number": 0.0010279126081459036,
+              "conditional_shape_ks": 0.10294602646793288,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 11.429378021778259,
+              "cdf_supremum_per_reference_surviving_number": 0.26342477290097394,
+              "cdf_supremum_per_reference_injected_number": 0.0010043105703021202,
+              "conditional_shape_ks": 0.08266797903283352,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.01565592407092442
+          }
+        ]
+      }
+    },
+    "orbital_mass_empirical_structure": {
+      "abundances": [
+        {
+          "minimum_mass_msun": 0.0,
+          "number": 10752.85938855086,
+          "bound_mass_msun": 27034442136.46603,
+          "vmax_quantiles_km_s": [
+            0.9254896573582894,
+            1.8471648245618808,
+            2.9166299478928455
+          ],
+          "rmax_quantiles_kpc": [
+            0.03962643208111696,
+            0.10529658829285025,
+            0.21949403317440555
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000.0,
+          "number": 9446.403360065366,
+          "bound_mass_msun": 27028982223.709293,
+          "vmax_quantiles_km_s": [
+            1.228620436997527,
+            1.9754521475478202,
+            3.0585244345584797
+          ],
+          "rmax_quantiles_kpc": [
+            0.05664011682289471,
+            0.11918211428823007,
+            0.23307952218970385
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000.0,
+          "number": 6857.0035881320555,
+          "bound_mass_msun": 26917122108.447433,
+          "vmax_quantiles_km_s": [
+            1.7509945149531034,
+            2.2666534222751142,
+            3.4401374479573503
+          ],
+          "rmax_quantiles_kpc": [
+            0.09437328185644721,
+            0.15287854757981054,
+            0.2691128435641442
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000.0,
+          "number": 2092.9731474291307,
+          "bound_mass_msun": 24954399950.406548,
+          "vmax_quantiles_km_s": [
+            2.7019705925524384,
+            3.4600056418991185,
+            5.315206289796517
+          ],
+          "rmax_quantiles_kpc": [
+            0.18758818057490362,
+            0.26060527843639975,
+            0.44408429596652066
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000000.0,
+          "number": 271.0593409524104,
+          "bound_mass_msun": 20089641692.348064,
+          "vmax_quantiles_km_s": [
+            5.70622037902226,
+            7.33244256861346,
+            11.105542798453275
+          ],
+          "rmax_quantiles_kpc": [
+            0.4405862624923692,
+            0.6153010006558463,
+            1.0439101414411516
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000000.0,
+          "number": 34.21693891366653,
+          "bound_mass_msun": 13724643791.470463,
+          "vmax_quantiles_km_s": [
+            11.894419652307164,
+            15.000904727410404,
+            20.9213244244364
+          ],
+          "rmax_quantiles_kpc": [
+            1.0160007275127472,
+            1.4301956829278002,
+            2.287615288323492
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000000.0,
+          "number": 2.7789387418650104,
+          "bound_mass_msun": 5386706361.477217,
+          "vmax_quantiles_km_s": [
+            23.525746696236716,
+            27.388227843075025,
+            32.21597867550433
+          ],
+          "rmax_quantiles_kpc": [
+            2.1412224029716502,
+            3.1714276439793654,
+            4.358182904346826
+          ]
+        }
+      ],
+      "comparison": {
+        "schema_version": 1,
+        "reference_totals": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 11380.322342261152,
+          "removed_number": 0.0,
+          "bound_mass_msun": 33579717081.914898
+        },
+        "model_totals": {
+          "represented_number": 11380.32234226114,
+          "surviving_number": 10752.85938855086,
+          "removed_number": 627.4629537102824,
+          "bound_mass_msun": 27034442136.466034
+        },
+        "reference_positive_weight_rows": 14976,
+        "model_positive_weight_rows": 60217,
+        "injected_number_relative_difference": -9.590182152175009e-16,
+        "normalization": "absolute expected number per host; conditional-shape statistics separately normalize surviving selections",
+        "histogram_convention": "left-closed right-open; last edge belongs to overflow; both tails retained on every axis",
+        "marginalization": "positions, velocities and host-centric radii are integrated out by summing expected number weights",
+        "selection": "each final bound-mass threshold is applied separately to each model's final mass",
+        "quantile_interpretation": "weighted 16/50/84 percentiles of the predicted population, not statistical error bars",
+        "empty_support_warning": "empty-bin fractions and fine-bin shape distances are sensitive to deterministic quadrature resolution",
+        "selections": [
+          {
+            "index": 0,
+            "minimum_final_mass_msun": 0.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 11380.322342261152,
+              "removed_number": 0.0,
+              "bound_mass_msun": 33579717081.914898
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 10752.85938855086,
+              "removed_number": 627.4629537102824,
+              "bound_mass_msun": 27034442136.466034
+            },
+            "mass_histogram": {
+              "reference_number": 11380.322342261146,
+              "model_number": 10752.859388550856,
+              "number_ratio": 0.9448642195853988,
+              "absolute_l1_counts": 3458.7832750040047,
+              "l1_per_reference_surviving_number": 0.3039266526010178,
+              "l1_per_reference_injected_number": 0.30392665260101764,
+              "model_number_in_reference_empty_bins_fraction": 0.08466612270581858,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.13365988475722004,
+              "shape_hellinger": 0.23835713909995032,
+              "shape_jensen_shannon_nats": 0.042945706583805934
+            },
+            "joint_histogram": {
+              "reference_number": 11380.32234226115,
+              "model_number": 10752.859388550858,
+              "number_ratio": 0.9448642195853987,
+              "absolute_l1_counts": 4194.84226263484,
+              "l1_per_reference_surviving_number": 0.3686048722062269,
+              "l1_per_reference_injected_number": 0.36860487220622684,
+              "model_number_in_reference_empty_bins_fraction": 0.09677626477465566,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.17521384484633495,
+              "shape_hellinger": 0.2725923039786042,
+              "shape_jensen_shannon_nats": 0.05715829414577169
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1421.0024295430446,
+              "cdf_supremum_per_reference_surviving_number": 0.12486486646042633,
+              "cdf_supremum_per_reference_injected_number": 0.1248648664604263,
+              "conditional_shape_ks": 0.13511921597395563,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1777.3792041557138,
+              "cdf_supremum_per_reference_surviving_number": 0.15618004048579237,
+              "cdf_supremum_per_reference_injected_number": 0.15618004048579234,
+              "conditional_shape_ks": 0.16749227871852088,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1183.7268517959965,
+              "cdf_supremum_per_reference_surviving_number": 0.10401523051769748,
+              "cdf_supremum_per_reference_injected_number": 0.10401523051769747,
+              "conditional_shape_ks": 0.1157538294251161,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.13365988475722004
+          },
+          {
+            "index": 1,
+            "minimum_final_mass_msun": 1000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 2294.150856117793,
+              "removed_number": 9086.171486143357,
+              "bound_mass_msun": 31198732313.30669
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 2092.9731474291307,
+              "removed_number": 9287.349194832012,
+              "bound_mass_msun": 24954399950.406548
+            },
+            "mass_histogram": {
+              "reference_number": 2294.150856117793,
+              "model_number": 2092.97314742913,
+              "number_ratio": 0.912308422023694,
+              "absolute_l1_counts": 201.1777086886626,
+              "l1_per_reference_surviving_number": 0.08769157797630599,
+              "l1_per_reference_injected_number": 0.017677681056676525,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.011674428915358337,
+              "shape_hellinger": 0.011990444961598325,
+              "shape_jensen_shannon_nats": 0.0001437132036353182
+            },
+            "joint_histogram": {
+              "reference_number": 2294.1508561177925,
+              "model_number": 2092.973147429131,
+              "number_ratio": 0.9123084220236946,
+              "absolute_l1_counts": 398.2094689343412,
+              "l1_per_reference_surviving_number": 0.17357597381725767,
+              "l1_per_reference_injected_number": 0.03499105358866497,
+              "model_number_in_reference_empty_bins_fraction": 4.416071172090264e-05,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.07939436418998352,
+              "shape_hellinger": 0.09231528294674517,
+              "shape_jensen_shannon_nats": 0.008413291813361992
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 201.18760507879688,
+              "cdf_supremum_per_reference_surviving_number": 0.08769589172494545,
+              "cdf_supremum_per_reference_injected_number": 0.017678550662109188,
+              "conditional_shape_ks": 0.016610367514918,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 201.21073539208464,
+              "cdf_supremum_per_reference_surviving_number": 0.08770597402325032,
+              "cdf_supremum_per_reference_injected_number": 0.017680583145249132,
+              "conditional_shape_ks": 0.037516722513265405,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 201.17839669646037,
+              "cdf_supremum_per_reference_surviving_number": 0.0876918778727997,
+              "cdf_supremum_per_reference_injected_number": 0.017677741512591313,
+              "conditional_shape_ks": 0.07179111823366646,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.01167442891535836
+          },
+          {
+            "index": 2,
+            "minimum_final_mass_msun": 100000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 43.38763547525109,
+              "removed_number": 11336.934706785898,
+              "bound_mass_msun": 18493470718.573765
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 34.21693891366653,
+              "removed_number": 11346.105403347476,
+              "bound_mass_msun": 13724643791.470465
+            },
+            "mass_histogram": {
+              "reference_number": 43.3876354752511,
+              "model_number": 34.216938913666546,
+              "number_ratio": 0.788633409930448,
+              "absolute_l1_counts": 9.170696561584553,
+              "l1_per_reference_surviving_number": 0.21136659006955202,
+              "l1_per_reference_injected_number": 0.0008058380321556367,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.0156075310375711,
+              "shape_hellinger": 0.017093567475224728,
+              "shape_jensen_shannon_nats": 0.00029185697534236596
+            },
+            "joint_histogram": {
+              "reference_number": 43.387635475251095,
+              "model_number": 34.21693891366653,
+              "number_ratio": 0.7886334099304477,
+              "absolute_l1_counts": 11.690862459092276,
+              "l1_per_reference_surviving_number": 0.26945147692505406,
+              "l1_per_reference_injected_number": 0.0010272874622960304,
+              "model_number_in_reference_empty_bins_fraction": 0.00029016547243952115,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.10394872302894248,
+              "shape_hellinger": 0.10871041287379633,
+              "shape_jensen_shannon_nats": 0.011639221415683139
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 9.18059295173871,
+              "cdf_supremum_per_reference_surviving_number": 0.21159468247527452,
+              "cdf_supremum_per_reference_injected_number": 0.0008067076375900458,
+              "conditional_shape_ks": 0.02046314110673214,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 9.203723265032629,
+              "cdf_supremum_per_reference_surviving_number": 0.21212779088370834,
+              "cdf_supremum_per_reference_injected_number": 0.0008087401207305297,
+              "conditional_shape_ks": 0.03820406409598197,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 9.171384569396444,
+              "cdf_supremum_per_reference_surviving_number": 0.21138244730178785,
+              "cdf_supremum_per_reference_injected_number": 0.0008058984880716643,
+              "conditional_shape_ks": 0.08922514839518969,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.015607531037571176
+          }
+        ]
+      }
+    },
+    "no_friction": {
+      "abundances": [
+        {
+          "minimum_mass_msun": 0.0,
+          "number": 10752.990304656021,
+          "bound_mass_msun": 27743868786.166515,
+          "vmax_quantiles_km_s": [
+            1.0922849725120003,
+            2.036180083357039,
+            3.1771653148953063
+          ],
+          "rmax_quantiles_kpc": [
+            0.03196778748117366,
+            0.1039870574819619,
+            0.23429927165159992
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000.0,
+          "number": 9447.508979299304,
+          "bound_mass_msun": 27738415657.330574,
+          "vmax_quantiles_km_s": [
+            1.4064171982498415,
+            2.164096763833315,
+            3.331388010098716
+          ],
+          "rmax_quantiles_kpc": [
+            0.0486469527840412,
+            0.12085083439071703,
+            0.24782646552659215
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000.0,
+          "number": 6857.686157441379,
+          "bound_mass_msun": 27626539351.40433,
+          "vmax_quantiles_km_s": [
+            1.917611571641506,
+            2.4799176563406884,
+            3.7424339508972375
+          ],
+          "rmax_quantiles_kpc": [
+            0.09485950941245687,
+            0.16077619009382418,
+            0.2854679881208869
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000.0,
+          "number": 2093.726071691052,
+          "bound_mass_msun": 25663611619.7278,
+          "vmax_quantiles_km_s": [
+            2.8668135973964586,
+            3.740003837749516,
+            5.768055375893274
+          ],
+          "rmax_quantiles_kpc": [
+            0.19918848873986097,
+            0.2844411226139426,
+            0.46206521869787315
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000000.0,
+          "number": 271.784104051103,
+          "bound_mass_msun": 20797421679.788074,
+          "vmax_quantiles_km_s": [
+            6.027666416951816,
+            7.871293254831361,
+            12.015296744802017
+          ],
+          "rmax_quantiles_kpc": [
+            0.4547827104554501,
+            0.6547573315525439,
+            1.0646610306630968
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000000.0,
+          "number": 34.9045292887691,
+          "bound_mass_msun": 14421831404.733816,
+          "vmax_quantiles_km_s": [
+            12.527652226363761,
+            16.01761581816546,
+            22.671286147198153
+          ],
+          "rmax_quantiles_kpc": [
+            1.047949273276325,
+            1.4972659621947746,
+            2.316234410860421
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000000.0,
+          "number": 3.00107918172578,
+          "bound_mass_msun": 5890949982.321814,
+          "vmax_quantiles_km_s": [
+            24.716460807951893,
+            29.123434514175603,
+            35.20393696454713
+          ],
+          "rmax_quantiles_kpc": [
+            2.4555686720579626,
+            3.3133869903479596,
+            4.3854054730078795
+          ]
+        }
+      ],
+      "comparison": {
+        "schema_version": 1,
+        "reference_totals": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 11380.322342261152,
+          "removed_number": 0.0,
+          "bound_mass_msun": 33579717081.914898
+        },
+        "model_totals": {
+          "represented_number": 11380.32234226114,
+          "surviving_number": 10752.990304656021,
+          "removed_number": 627.3320376051195,
+          "bound_mass_msun": 27743868786.16651
+        },
+        "reference_positive_weight_rows": 14976,
+        "model_positive_weight_rows": 60196,
+        "injected_number_relative_difference": -9.590182152175009e-16,
+        "normalization": "absolute expected number per host; conditional-shape statistics separately normalize surviving selections",
+        "histogram_convention": "left-closed right-open; last edge belongs to overflow; both tails retained on every axis",
+        "marginalization": "positions, velocities and host-centric radii are integrated out by summing expected number weights",
+        "selection": "each final bound-mass threshold is applied separately to each model's final mass",
+        "quantile_interpretation": "weighted 16/50/84 percentiles of the predicted population, not statistical error bars",
+        "empty_support_warning": "empty-bin fractions and fine-bin shape distances are sensitive to deterministic quadrature resolution",
+        "selections": [
+          {
+            "index": 0,
+            "minimum_final_mass_msun": 0.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 11380.322342261152,
+              "removed_number": 0.0,
+              "bound_mass_msun": 33579717081.914898
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 10752.990304656021,
+              "removed_number": 627.3320376051195,
+              "bound_mass_msun": 27743868786.16651
+            },
+            "mass_histogram": {
+              "reference_number": 11380.322342261146,
+              "model_number": 10752.990304656016,
+              "number_ratio": 0.944875723310972,
+              "absolute_l1_counts": 3458.6074632693044,
+              "l1_per_reference_surviving_number": 0.3039112038527827,
+              "l1_per_reference_injected_number": 0.30391120385278253,
+              "model_number_in_reference_empty_bins_fraction": 0.08465369860047035,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.13365575143175076,
+              "shape_hellinger": 0.23829778611743802,
+              "shape_jensen_shannon_nats": 0.04292308034100524
+            },
+            "joint_histogram": {
+              "reference_number": 11380.32234226115,
+              "model_number": 10752.990304656023,
+              "number_ratio": 0.9448757233109724,
+              "absolute_l1_counts": 5762.859408668957,
+              "l1_per_reference_surviving_number": 0.5063880648853342,
+              "l1_per_reference_injected_number": 0.506388064885334,
+              "model_number_in_reference_empty_bins_fraction": 0.08804594719159892,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.26362850621870537,
+              "shape_hellinger": 0.3096635147061863,
+              "shape_jensen_shannon_nats": 0.08007798094769891
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1420.9314533848294,
+              "cdf_supremum_per_reference_surviving_number": 0.12485862971632712,
+              "cdf_supremum_per_reference_injected_number": 0.1248586297163271,
+              "conditional_shape_ks": 0.1350344413172635,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1294.5597325486697,
+              "cdf_supremum_per_reference_surviving_number": 0.11375422361643354,
+              "cdf_supremum_per_reference_injected_number": 0.11375422361643353,
+              "conditional_shape_ks": 0.11034786979882769,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1677.818227635832,
+              "cdf_supremum_per_reference_surviving_number": 0.14743152058226036,
+              "cdf_supremum_per_reference_injected_number": 0.14743152058226033,
+              "conditional_shape_ks": 0.16089267359657228,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.13365575143175085
+          },
+          {
+            "index": 1,
+            "minimum_final_mass_msun": 1000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 2294.150856117793,
+              "removed_number": 9086.171486143357,
+              "bound_mass_msun": 31198732313.30669
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 2093.726071691052,
+              "removed_number": 9286.596270570091,
+              "bound_mass_msun": 25663611619.727802
+            },
+            "mass_histogram": {
+              "reference_number": 2294.150856117793,
+              "model_number": 2093.72607169105,
+              "number_ratio": 0.9126366150280519,
+              "absolute_l1_counts": 200.4247844267427,
+              "l1_per_reference_surviving_number": 0.08736338497194794,
+              "l1_per_reference_injected_number": 0.017611520869005574,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.011283633512198904,
+              "shape_hellinger": 0.011205127845522248,
+              "shape_jensen_shannon_nats": 0.0001255289344526951
+            },
+            "joint_histogram": {
+              "reference_number": 2294.1508561177925,
+              "model_number": 2093.7260716910514,
+              "number_ratio": 0.9126366150280527,
+              "absolute_l1_counts": 825.6171871689824,
+              "l1_per_reference_surviving_number": 0.35987920540068935,
+              "l1_per_reference_injected_number": 0.07254778576025298,
+              "model_number_in_reference_empty_bins_fraction": 0.000908255637510875,
+              "reference_number_in_model_empty_bins_fraction": 0.007456556627077538,
+              "shape_total_variation": 0.1931661493749363,
+              "shape_hellinger": 0.22514203959921394,
+              "shape_jensen_shannon_nats": 0.04668484254585492
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 200.43612473695066,
+              "cdf_supremum_per_reference_surviving_number": 0.08736832811253424,
+              "cdf_supremum_per_reference_injected_number": 0.017612517353100394,
+              "conditional_shape_ks": 0.016680271336879632,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 321.7267991869212,
+              "cdf_supremum_per_reference_surviving_number": 0.140237856777803,
+              "cdf_supremum_per_reference_injected_number": 0.02827044696196166,
+              "conditional_shape_ks": 0.11334376426532783,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 237.08962208954142,
+              "cdf_supremum_per_reference_surviving_number": 0.10334526234719765,
+              "cdf_supremum_per_reference_injected_number": 0.020833295838124228,
+              "conditional_shape_ks": 0.07546682045089187,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.011283633512198965
+          },
+          {
+            "index": 2,
+            "minimum_final_mass_msun": 100000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 43.38763547525109,
+              "removed_number": 11336.934706785898,
+              "bound_mass_msun": 18493470718.573765
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 34.9045292887691,
+              "removed_number": 11345.417812972371,
+              "bound_mass_msun": 14421831404.733818
+            },
+            "mass_histogram": {
+              "reference_number": 43.3876354752511,
+              "model_number": 34.904529288769126,
+              "number_ratio": 0.8044810210659934,
+              "absolute_l1_counts": 8.48310618648198,
+              "l1_per_reference_surviving_number": 0.19551897893400663,
+              "l1_per_reference_injected_number": 0.0007454187967048809,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.008533280526901062,
+              "shape_hellinger": 0.010417545071528396,
+              "shape_jensen_shannon_nats": 0.00010843528648010465
+            },
+            "joint_histogram": {
+              "reference_number": 43.387635475251095,
+              "model_number": 34.9045292887691,
+              "number_ratio": 0.804481021065993,
+              "absolute_l1_counts": 16.336870060558034,
+              "l1_per_reference_surviving_number": 0.37653285046788987,
+              "l1_per_reference_injected_number": 0.001435536671917508,
+              "model_number_in_reference_empty_bins_fraction": 0.005314627983826092,
+              "reference_number_in_model_empty_bins_fraction": 0.006042765905923127,
+              "shape_total_variation": 0.18949050937471046,
+              "shape_hellinger": 0.2046038292922567,
+              "shape_jensen_shannon_nats": 0.038920398560024265
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 8.494446496707802,
+              "cdf_supremum_per_reference_surviving_number": 0.19578035086869744,
+              "cdf_supremum_per_reference_injected_number": 0.000746415280801268,
+              "conditional_shape_ks": 0.016459026008185863,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 9.17823644663774,
+              "cdf_supremum_per_reference_surviving_number": 0.2115403696491627,
+              "cdf_supremum_per_reference_injected_number": 0.0008065005691933784,
+              "conditional_shape_ks": 0.1049877529631017,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 8.48349802843952,
+              "cdf_supremum_per_reference_surviving_number": 0.19552801012349763,
+              "cdf_supremum_per_reference_injected_number": 0.0007454532282390462,
+              "conditional_shape_ks": 0.0818401732689773,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.008533280526900944
+          }
+        ]
+      }
+    },
+    "no_heating": {
+      "abundances": [
+        {
+          "minimum_mass_msun": 0.0,
+          "number": 10945.597559450642,
+          "bound_mass_msun": 52452515356.26088,
+          "vmax_quantiles_km_s": [
+            2.2235855373945963,
+            2.823335322989575,
+            4.331578961185918
+          ],
+          "rmax_quantiles_kpc": [
+            0.0986231081993597,
+            0.24124510638153635,
+            0.42309233833347637
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000.0,
+          "number": 10836.774304192235,
+          "bound_mass_msun": 52451835303.77117,
+          "vmax_quantiles_km_s": [
+            2.241036066617287,
+            2.831138460458235,
+            4.3463565921401
+          ],
+          "rmax_quantiles_kpc": [
+            0.10227105709930698,
+            0.24281801277468054,
+            0.4254011861547968
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000.0,
+          "number": 9759.611552398419,
+          "bound_mass_msun": 52394675871.76339,
+          "vmax_quantiles_km_s": [
+            2.342414819851021,
+            2.945915019167424,
+            4.517941233672428
+          ],
+          "rmax_quantiles_kpc": [
+            0.1436551916321149,
+            0.25634440268111613,
+            0.44402489262119
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000.0,
+          "number": 3643.8810142595003,
+          "bound_mass_msun": 49514323376.53872,
+          "vmax_quantiles_km_s": [
+            2.96256930739491,
+            4.093947509618113,
+            6.567533475332141
+          ],
+          "rmax_quantiles_kpc": [
+            0.2676265194901337,
+            0.3930529702522631,
+            0.6733147716380167
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000000.0,
+          "number": 495.5469461416653,
+          "bound_mass_msun": 41048209727.02799,
+          "vmax_quantiles_km_s": [
+            6.277450585067879,
+            8.743957755558291,
+            14.059191201252878
+          ],
+          "rmax_quantiles_kpc": [
+            0.6164758926153577,
+            0.9187310766706532,
+            1.5784093124736194
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000000.0,
+          "number": 67.38660135413336,
+          "bound_mass_msun": 29411418164.918575,
+          "vmax_quantiles_km_s": [
+            13.178473542004395,
+            18.17295921391965,
+            26.946142490561503
+          ],
+          "rmax_quantiles_kpc": [
+            1.420328400421186,
+            2.1346355214066346,
+            3.5018820033379185
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000000.0,
+          "number": 6.350506712687627,
+          "bound_mass_msun": 12840965230.845058,
+          "vmax_quantiles_km_s": [
+            25.819885504892934,
+            32.0332128657421,
+            39.192235186816085
+          ],
+          "rmax_quantiles_kpc": [
+            3.3728158882037484,
+            4.8448437844411165,
+            6.703770837780693
+          ]
+        }
+      ],
+      "comparison": {
+        "schema_version": 1,
+        "reference_totals": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 11380.322342261152,
+          "removed_number": 0.0,
+          "bound_mass_msun": 33579717081.914898
+        },
+        "model_totals": {
+          "represented_number": 11380.32234226114,
+          "surviving_number": 10945.597559450642,
+          "removed_number": 434.7247828105019,
+          "bound_mass_msun": 52452515356.26088
+        },
+        "reference_positive_weight_rows": 14976,
+        "model_positive_weight_rows": 62336,
+        "injected_number_relative_difference": -9.590182152175009e-16,
+        "normalization": "absolute expected number per host; conditional-shape statistics separately normalize surviving selections",
+        "histogram_convention": "left-closed right-open; last edge belongs to overflow; both tails retained on every axis",
+        "marginalization": "positions, velocities and host-centric radii are integrated out by summing expected number weights",
+        "selection": "each final bound-mass threshold is applied separately to each model's final mass",
+        "quantile_interpretation": "weighted 16/50/84 percentiles of the predicted population, not statistical error bars",
+        "empty_support_warning": "empty-bin fractions and fine-bin shape distances are sensitive to deterministic quadrature resolution",
+        "selections": [
+          {
+            "index": 0,
+            "minimum_final_mass_msun": 0.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 11380.322342261152,
+              "removed_number": 0.0,
+              "bound_mass_msun": 33579717081.914898
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 10945.597559450642,
+              "removed_number": 434.7247828105019,
+              "bound_mass_msun": 52452515356.26088
+            },
+            "mass_histogram": {
+              "reference_number": 11380.322342261146,
+              "model_number": 10945.597559450627,
+              "number_ratio": 0.9618003102428693,
+              "absolute_l1_counts": 5686.887008958263,
+              "l1_per_reference_surviving_number": 0.4997122961833734,
+              "l1_per_reference_injected_number": 0.49971229618337315,
+              "model_number_in_reference_empty_bins_fraction": 0.0039133233892838055,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.2580823077469061,
+              "shape_hellinger": 0.21304796039396165,
+              "shape_jensen_shannon_nats": 0.04407026787010962
+            },
+            "joint_histogram": {
+              "reference_number": 11380.32234226115,
+              "model_number": 10945.59755945064,
+              "number_ratio": 0.96180031024287,
+              "absolute_l1_counts": 12079.620315186812,
+              "l1_per_reference_surviving_number": 1.0614479934657737,
+              "l1_per_reference_injected_number": 1.0614479934657737,
+              "model_number_in_reference_empty_bins_fraction": 0.023371089469961248,
+              "reference_number_in_model_empty_bins_fraction": 0.14592102143066868,
+              "shape_total_variation": 0.5441342161890819,
+              "shape_hellinger": 0.5377772242110257,
+              "shape_jensen_shannon_nats": 0.24199369148263064
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 3011.882396651634,
+              "cdf_supremum_per_reference_surviving_number": 0.2646570374783606,
+              "cdf_supremum_per_reference_injected_number": 0.26465703747836056,
+              "conditional_shape_ks": 0.25444596565897576,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 5868.232573633755,
+              "cdf_supremum_per_reference_surviving_number": 0.5156473074441755,
+              "cdf_supremum_per_reference_injected_number": 0.5156473074441754,
+              "conditional_shape_ks": 0.5106843177364034,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 4421.724435145211,
+              "cdf_supremum_per_reference_surviving_number": 0.38854122951553066,
+              "cdf_supremum_per_reference_injected_number": 0.3885412295155306,
+              "conditional_shape_ks": 0.3731001724673315,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.25132640616909463
+          },
+          {
+            "index": 1,
+            "minimum_final_mass_msun": 1000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 2294.150856117793,
+              "removed_number": 9086.171486143357,
+              "bound_mass_msun": 31198732313.30669
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 3643.8810142595003,
+              "removed_number": 7736.4413280016415,
+              "bound_mass_msun": 49514323376.53873
+            },
+            "mass_histogram": {
+              "reference_number": 2294.150856117793,
+              "model_number": 3643.8810142594966,
+              "number_ratio": 1.5883353984949984,
+              "absolute_l1_counts": 1349.730158141704,
+              "l1_per_reference_surviving_number": 0.5883353984949986,
+              "l1_per_reference_injected_number": 0.11860210260736134,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.004199704982673055,
+              "shape_hellinger": 0.0034596246887667573,
+              "shape_jensen_shannon_nats": 1.1968923074704297e-05
+            },
+            "joint_histogram": {
+              "reference_number": 2294.1508561177925,
+              "model_number": 3643.8810142594994,
+              "number_ratio": 1.588335398495,
+              "absolute_l1_counts": 2839.257634340946,
+              "l1_per_reference_surviving_number": 1.2376072073767608,
+              "l1_per_reference_injected_number": 0.24948833160878772,
+              "model_number_in_reference_empty_bins_fraction": 0.008876514052863507,
+              "reference_number_in_model_empty_bins_fraction": 0.049096941716973624,
+              "shape_total_variation": 0.4091679981391994,
+              "shape_hellinger": 0.4181412833423404,
+              "shape_jensen_shannon_nats": 0.14867869319640847
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1349.7301581417528,
+              "cdf_supremum_per_reference_surviving_number": 0.5883353984950199,
+              "cdf_supremum_per_reference_injected_number": 0.11860210260736564,
+              "conditional_shape_ks": 0.01613508080682494,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1349.7301581417578,
+              "cdf_supremum_per_reference_surviving_number": 0.588335398495022,
+              "cdf_supremum_per_reference_injected_number": 0.11860210260736608,
+              "conditional_shape_ks": 0.18724495202504693,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1349.730158141725,
+              "cdf_supremum_per_reference_surviving_number": 0.5883353984950078,
+              "cdf_supremum_per_reference_injected_number": 0.1186021026073632,
+              "conditional_shape_ks": 0.3285292087593672,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.004016918846036832
+          },
+          {
+            "index": 2,
+            "minimum_final_mass_msun": 100000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 43.38763547525109,
+              "removed_number": 11336.934706785898,
+              "bound_mass_msun": 18493470718.573765
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 67.38660135413336,
+              "removed_number": 11312.935740907007,
+              "bound_mass_msun": 29411418164.91858
+            },
+            "mass_histogram": {
+              "reference_number": 43.3876354752511,
+              "model_number": 67.38660135413335,
+              "number_ratio": 1.5531291488002748,
+              "absolute_l1_counts": 23.99896587888224,
+              "l1_per_reference_surviving_number": 0.5531291488002746,
+              "l1_per_reference_injected_number": 0.002108812488532192,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.005930681758309059,
+              "shape_hellinger": 0.005801600001298329,
+              "shape_jensen_shannon_nats": 3.365733934515081e-05
+            },
+            "joint_histogram": {
+              "reference_number": 43.387635475251095,
+              "model_number": 67.38660135413336,
+              "number_ratio": 1.5531291488002754,
+              "absolute_l1_counts": 48.641321524532685,
+              "l1_per_reference_surviving_number": 1.1210871713043309,
+              "l1_per_reference_injected_number": 0.004274160262042996,
+              "model_number_in_reference_empty_bins_fraction": 0.03696395565875827,
+              "reference_number_in_model_empty_bins_fraction": 0.05271049145004823,
+              "shape_total_variation": 0.3914980829944985,
+              "shape_hellinger": 0.3950809651726505,
+              "shape_jensen_shannon_nats": 0.13250501755613875
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 23.998965878881933,
+              "cdf_supremum_per_reference_surviving_number": 0.5531291488002678,
+              "cdf_supremum_per_reference_injected_number": 0.0021088124885321646,
+              "conditional_shape_ks": 0.018809912546447566,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 23.998965878882096,
+              "cdf_supremum_per_reference_surviving_number": 0.5531291488002714,
+              "cdf_supremum_per_reference_injected_number": 0.002108812488532179,
+              "conditional_shape_ks": 0.22987163089227647,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 23.998965878882174,
+              "cdf_supremum_per_reference_surviving_number": 0.5531291488002733,
+              "cdf_supremum_per_reference_injected_number": 0.002108812488532186,
+              "conditional_shape_ks": 0.3078209298914113,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.00592923278345292
+          }
+        ]
+      }
+    },
+    "radial_prior": {
+      "abundances": [
+        {
+          "minimum_mass_msun": 0.0,
+          "number": 10353.657003811564,
+          "bound_mass_msun": 18395868226.793304,
+          "vmax_quantiles_km_s": [
+            0.9763381487174724,
+            1.8374340665693898,
+            2.959731019002386
+          ],
+          "rmax_quantiles_kpc": [
+            0.026069668970955067,
+            0.0832532318856582,
+            0.19663469717233403
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000.0,
+          "number": 8660.893067684854,
+          "bound_mass_msun": 18389050532.20758,
+          "vmax_quantiles_km_s": [
+            1.313894467310735,
+            2.038215274976296,
+            3.1576510200557935
+          ],
+          "rmax_quantiles_kpc": [
+            0.043536002271961034,
+            0.10215537135842553,
+            0.21390764955611039
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000.0,
+          "number": 5775.9855757764235,
+          "bound_mass_msun": 18267279466.74785,
+          "vmax_quantiles_km_s": [
+            1.8549930015829945,
+            2.4193807482844387,
+            3.644254931406098
+          ],
+          "rmax_quantiles_kpc": [
+            0.08981525347405256,
+            0.1426550861256323,
+            0.25324490774300484
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000.0,
+          "number": 1497.625166821994,
+          "bound_mass_msun": 16624970458.662909,
+          "vmax_quantiles_km_s": [
+            2.976164935114688,
+            3.8638362663969077,
+            5.916326531489265
+          ],
+          "rmax_quantiles_kpc": [
+            0.19124250092787157,
+            0.2707221128278435,
+            0.43709001847591017
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000000.0,
+          "number": 191.0959602154048,
+          "bound_mass_msun": 13142819067.303053,
+          "vmax_quantiles_km_s": [
+            6.267820828980759,
+            8.081543309158526,
+            12.172936517991799
+          ],
+          "rmax_quantiles_kpc": [
+            0.4345003666483433,
+            0.6196841693266578,
+            0.9961977649319278
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000000.0,
+          "number": 23.254372588344687,
+          "bound_mass_msun": 8649546959.998528,
+          "vmax_quantiles_km_s": [
+            12.88899693221164,
+            16.19464381964462,
+            22.308576697110073
+          ],
+          "rmax_quantiles_kpc": [
+            1.0020915131104209,
+            1.4056210458411178,
+            2.128483326669013
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000000.0,
+          "number": 1.6432963765664628,
+          "bound_mass_msun": 2996794439.481047,
+          "vmax_quantiles_km_s": [
+            25.085999052989756,
+            29.109054012167057,
+            34.315265054587314
+          ],
+          "rmax_quantiles_kpc": [
+            2.35608322439516,
+            3.142969755157945,
+            4.007101746931583
+          ]
+        }
+      ],
+      "comparison": {
+        "schema_version": 1,
+        "reference_totals": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 11380.322342261152,
+          "removed_number": 0.0,
+          "bound_mass_msun": 33579717081.914898
+        },
+        "model_totals": {
+          "represented_number": 11380.32234226114,
+          "surviving_number": 10353.657003811564,
+          "removed_number": 1026.6653384495755,
+          "bound_mass_msun": 18395868226.79331
+        },
+        "reference_positive_weight_rows": 14976,
+        "model_positive_weight_rows": 60217,
+        "injected_number_relative_difference": -9.590182152175009e-16,
+        "normalization": "absolute expected number per host; conditional-shape statistics separately normalize surviving selections",
+        "histogram_convention": "left-closed right-open; last edge belongs to overflow; both tails retained on every axis",
+        "marginalization": "positions, velocities and host-centric radii are integrated out by summing expected number weights",
+        "selection": "each final bound-mass threshold is applied separately to each model's final mass",
+        "quantile_interpretation": "weighted 16/50/84 percentiles of the predicted population, not statistical error bars",
+        "empty_support_warning": "empty-bin fractions and fine-bin shape distances are sensitive to deterministic quadrature resolution",
+        "selections": [
+          {
+            "index": 0,
+            "minimum_final_mass_msun": 0.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 11380.322342261152,
+              "removed_number": 0.0,
+              "bound_mass_msun": 33579717081.914898
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 10353.657003811564,
+              "removed_number": 1026.6653384495755,
+              "bound_mass_msun": 18395868226.79331
+            },
+            "mass_histogram": {
+              "reference_number": 11380.322342261146,
+              "model_number": 10353.657003811566,
+              "number_ratio": 0.9097859175186076,
+              "absolute_l1_counts": 4806.288465594645,
+              "l1_per_reference_surviving_number": 0.4223332451442397,
+              "l1_per_reference_injected_number": 0.4223332451442395,
+              "model_number_in_reference_empty_bins_fraction": 0.11676665053124834,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.19203583744689892,
+              "shape_hellinger": 0.281648720242064,
+              "shape_jensen_shannon_nats": 0.0600055788381332
+            },
+            "joint_histogram": {
+              "reference_number": 11380.32234226115,
+              "model_number": 10353.657003811564,
+              "number_ratio": 0.9097859175186072,
+              "absolute_l1_counts": 6587.813268113505,
+              "l1_per_reference_surviving_number": 0.578877563392864,
+              "l1_per_reference_injected_number": 0.5788775633928639,
+              "model_number_in_reference_empty_bins_fraction": 0.1212201948783393,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.29420815867879596,
+              "shape_hellinger": 0.3481370925322516,
+              "shape_jensen_shannon_nats": 0.09941916072167124
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1933.0874378245667,
+              "cdf_supremum_per_reference_surviving_number": 0.16986227451976396,
+              "cdf_supremum_per_reference_injected_number": 0.16986227451976393,
+              "conditional_shape_ks": 0.19436570548375556,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1590.7561157398288,
+              "cdf_supremum_per_reference_surviving_number": 0.13978128807762422,
+              "cdf_supremum_per_reference_injected_number": 0.1397812880776242,
+              "conditional_shape_ks": 0.16002291912586833,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 2272.383131314453,
+              "cdf_supremum_per_reference_surviving_number": 0.19967651732287878,
+              "cdf_supremum_per_reference_injected_number": 0.19967651732287875,
+              "conditional_shape_ks": 0.2304422433618554,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.19203583744689884
+          },
+          {
+            "index": 1,
+            "minimum_final_mass_msun": 1000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 2294.150856117793,
+              "removed_number": 9086.171486143357,
+              "bound_mass_msun": 31198732313.30669
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 1497.625166821994,
+              "removed_number": 9882.697175439147,
+              "bound_mass_msun": 16624970458.662914
+            },
+            "mass_histogram": {
+              "reference_number": 2294.150856117793,
+              "model_number": 1497.625166821994,
+              "number_ratio": 0.6528015203657116,
+              "absolute_l1_counts": 796.525689295799,
+              "l1_per_reference_surviving_number": 0.34719847963428846,
+              "l1_per_reference_injected_number": 0.06999148752912544,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.013892959300912378,
+              "shape_hellinger": 0.015327100043022955,
+              "shape_jensen_shannon_nats": 0.00023441520573826233
+            },
+            "joint_histogram": {
+              "reference_number": 2294.1508561177925,
+              "model_number": 1497.6251668219938,
+              "number_ratio": 0.6528015203657116,
+              "absolute_l1_counts": 1044.3153663585445,
+              "l1_per_reference_surviving_number": 0.4552078009925448,
+              "l1_per_reference_injected_number": 0.09176500761146716,
+              "model_number_in_reference_empty_bins_fraction": 0.0012761783874023391,
+              "reference_number_in_model_empty_bins_fraction": 0.007456556627077538,
+              "shape_total_variation": 0.2209328973875329,
+              "shape_hellinger": 0.24482559240867768,
+              "shape_jensen_shannon_nats": 0.05547757102915485
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 796.5277269347605,
+              "cdf_supremum_per_reference_surviving_number": 0.3471993678230299,
+              "cdf_supremum_per_reference_injected_number": 0.06999166657844409,
+              "conditional_shape_ks": 0.015546483304163848,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 796.5901517925013,
+              "cdf_supremum_per_reference_surviving_number": 0.347226578264564,
+              "cdf_supremum_per_reference_injected_number": 0.06999715191144815,
+              "conditional_shape_ks": 0.1584483681013684,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 796.5257260584494,
+              "cdf_supremum_per_reference_surviving_number": 0.34719849565880156,
+              "cdf_supremum_per_reference_injected_number": 0.06999149075949532,
+              "conditional_shape_ks": 0.07312079055227527,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.013892959300912389
+          },
+          {
+            "index": 2,
+            "minimum_final_mass_msun": 100000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 43.38763547525109,
+              "removed_number": 11336.934706785898,
+              "bound_mass_msun": 18493470718.573765
+            },
+            "model": {
+              "represented_number": 11380.32234226114,
+              "surviving_number": 23.254372588344687,
+              "removed_number": 11357.067969672797,
+              "bound_mass_msun": 8649546959.99853
+            },
+            "mass_histogram": {
+              "reference_number": 43.3876354752511,
+              "model_number": 23.254372588344683,
+              "number_ratio": 0.5359677321344072,
+              "absolute_l1_counts": 20.13326288690641,
+              "l1_per_reference_surviving_number": 0.4640322678655927,
+              "l1_per_reference_injected_number": 0.0017691294043702933,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.02934720973194194,
+              "shape_hellinger": 0.0358085680105556,
+              "shape_jensen_shannon_nats": 0.0012731394096914522
+            },
+            "joint_histogram": {
+              "reference_number": 43.387635475251095,
+              "model_number": 23.254372588344683,
+              "number_ratio": 0.5359677321344072,
+              "absolute_l1_counts": 21.589111244638836,
+              "l1_per_reference_surviving_number": 0.4975867204598776,
+              "l1_per_reference_injected_number": 0.0018970562164541734,
+              "model_number_in_reference_empty_bins_fraction": 0.002827696061443855,
+              "reference_number_in_model_empty_bins_fraction": 0.006042765905923127,
+              "shape_total_variation": 0.21993706966995083,
+              "shape_hellinger": 0.2444457037109747,
+              "shape_jensen_shannon_nats": 0.05554042277370244
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 20.135300525903723,
+              "cdf_supremum_per_reference_surviving_number": 0.46407923145268376,
+              "cdf_supremum_per_reference_injected_number": 0.001769308453692099,
+              "conditional_shape_ks": 0.03295357346899874,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 20.197725383651303,
+              "cdf_supremum_per_reference_surviving_number": 0.4655180021315604,
+              "cdf_supremum_per_reference_injected_number": 0.0017747937866967505,
+              "conditional_shape_ks": 0.13792656205319584,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 20.133299649579193,
+              "cdf_supremum_per_reference_surviving_number": 0.46403311517318124,
+              "cdf_supremum_per_reference_injected_number": 0.0017691326347421294,
+              "conditional_shape_ks": 0.13486091812227752,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.02934720973194216
+          }
+        ]
+      }
+    },
+    "circular_prior": {
+      "abundances": [
+        {
+          "minimum_mass_msun": 0.0,
+          "number": 11152.061773290152,
+          "bound_mass_msun": 35673016046.138756,
+          "vmax_quantiles_km_s": [
+            1.2629955769208985,
+            2.177757150882331,
+            3.369201002113252
+          ],
+          "rmax_quantiles_kpc": [
+            0.04065860138418395,
+            0.12828585162704098,
+            0.26418720828934894
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000.0,
+          "number": 10231.913652445877,
+          "bound_mass_msun": 35668913915.211,
+          "vmax_quantiles_km_s": [
+            1.511070010975753,
+            2.2675151363990476,
+            3.4741412603297563
+          ],
+          "rmax_quantiles_kpc": [
+            0.05572248792952753,
+            0.14046807521646726,
+            0.2740358450525898
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000.0,
+          "number": 7938.021600487689,
+          "bound_mass_msun": 35566964750.14701,
+          "vmax_quantiles_km_s": [
+            1.9628466110814813,
+            2.5193586103443093,
+            3.808325433975564
+          ],
+          "rmax_quantiles_kpc": [
+            0.10005057147040551,
+            0.17433567066022618,
+            0.3051674431308346
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000.0,
+          "number": 2688.321128036268,
+          "bound_mass_msun": 33283829442.150185,
+          "vmax_quantiles_km_s": [
+            2.812140062390784,
+            3.6715388907359223,
+            5.655213723102408
+          ],
+          "rmax_quantiles_kpc": [
+            0.2052989290032001,
+            0.29175058612818944,
+            0.47639667318434364
+          ]
+        },
+        {
+          "minimum_mass_msun": 10000000.0,
+          "number": 351.0227216894161,
+          "bound_mass_msun": 27036464317.393078,
+          "vmax_quantiles_km_s": [
+            5.9130285056709475,
+            7.737739408784636,
+            11.841994498217044
+          ],
+          "rmax_quantiles_kpc": [
+            0.46924177502927367,
+            0.67170625455118,
+            1.0984333343183472
+          ]
+        },
+        {
+          "minimum_mass_msun": 100000000.0,
+          "number": 45.17950523898837,
+          "bound_mass_msun": 18799740622.942398,
+          "vmax_quantiles_km_s": [
+            12.292272881310545,
+            15.783812192740367,
+            22.27781689703053
+          ],
+          "rmax_quantiles_kpc": [
+            1.0836719145260987,
+            1.541014515671689,
+            2.384031560715933
+          ]
+        },
+        {
+          "minimum_mass_msun": 1000000000.0,
+          "number": 3.9145811071635577,
+          "bound_mass_msun": 7776618283.473388,
+          "vmax_quantiles_km_s": [
+            24.311548277730438,
+            28.673305951338737,
+            34.27592343768301
+          ],
+          "rmax_quantiles_kpc": [
+            2.5467595161994856,
+            3.4034057608135146,
+            4.597817796218491
+          ]
+        }
+      ],
+      "comparison": {
+        "schema_version": 1,
+        "reference_totals": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 11380.322342261152,
+          "removed_number": 0.0,
+          "bound_mass_msun": 33579717081.914898
+        },
+        "model_totals": {
+          "represented_number": 11380.322342261145,
+          "surviving_number": 11152.061773290152,
+          "removed_number": 228.26056897098925,
+          "bound_mass_msun": 35673016046.13876
+        },
+        "reference_positive_weight_rows": 14976,
+        "model_positive_weight_rows": 60217,
+        "injected_number_relative_difference": -6.393454768116672e-16,
+        "normalization": "absolute expected number per host; conditional-shape statistics separately normalize surviving selections",
+        "histogram_convention": "left-closed right-open; last edge belongs to overflow; both tails retained on every axis",
+        "marginalization": "positions, velocities and host-centric radii are integrated out by summing expected number weights",
+        "selection": "each final bound-mass threshold is applied separately to each model's final mass",
+        "quantile_interpretation": "weighted 16/50/84 percentiles of the predicted population, not statistical error bars",
+        "empty_support_warning": "empty-bin fractions and fine-bin shape distances are sensitive to deterministic quadrature resolution",
+        "selections": [
+          {
+            "index": 0,
+            "minimum_final_mass_msun": 0.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 11380.322342261152,
+              "removed_number": 0.0,
+              "bound_mass_msun": 33579717081.914898
+            },
+            "model": {
+              "represented_number": 11380.322342261145,
+              "surviving_number": 11152.061773290152,
+              "removed_number": 228.26056897098925,
+              "bound_mass_msun": 35673016046.13876
+            },
+            "mass_histogram": {
+              "reference_number": 11380.322342261146,
+              "model_number": 11152.061773290161,
+              "number_ratio": 0.9799425216521914,
+              "absolute_l1_counts": 3373.6788696450135,
+              "l1_per_reference_surviving_number": 0.2964484456751073,
+              "l1_per_reference_injected_number": 0.2964484456751072,
+              "model_number_in_reference_empty_bins_fraction": 0.054863754183988284,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.15101863772599056,
+              "shape_hellinger": 0.20532746990971143,
+              "shape_jensen_shannon_nats": 0.033246483738771204
+            },
+            "joint_histogram": {
+              "reference_number": 11380.32234226115,
+              "model_number": 11152.06177329015,
+              "number_ratio": 0.9799425216521901,
+              "absolute_l1_counts": 6262.424986555583,
+              "l1_per_reference_surviving_number": 0.5502853784114612,
+              "l1_per_reference_injected_number": 0.5502853784114611,
+              "model_number_in_reference_empty_bins_fraction": 0.05728777516347521,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.2798443224334065,
+              "shape_hellinger": 0.28701245827743044,
+              "shape_jensen_shannon_nats": 0.07160116236325
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 955.073884470984,
+              "cdf_supremum_per_reference_surviving_number": 0.08392327174462273,
+              "cdf_supremum_per_reference_injected_number": 0.08392327174462272,
+              "conditional_shape_ks": 0.08619719447062066,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1894.267162604593,
+              "cdf_supremum_per_reference_surviving_number": 0.16645109915473819,
+              "cdf_supremum_per_reference_injected_number": 0.16645109915473816,
+              "conditional_shape_ks": 0.15785024128697117,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1130.3815856835217,
+              "cdf_supremum_per_reference_surviving_number": 0.09932773006664475,
+              "cdf_supremum_per_reference_injected_number": 0.09932773006664472,
+              "conditional_shape_ks": 0.10256320972738332,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.08534251631140141
+          },
+          {
+            "index": 1,
+            "minimum_final_mass_msun": 1000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 2294.150856117793,
+              "removed_number": 9086.171486143357,
+              "bound_mass_msun": 31198732313.30669
+            },
+            "model": {
+              "represented_number": 11380.322342261145,
+              "surviving_number": 2688.321128036268,
+              "removed_number": 8692.001214224874,
+              "bound_mass_msun": 33283829442.150192
+            },
+            "mass_histogram": {
+              "reference_number": 2294.150856117793,
+              "model_number": 2688.3211280362716,
+              "number_ratio": 1.1718153236816786,
+              "absolute_l1_counts": 394.3470152740892,
+              "l1_per_reference_surviving_number": 0.1718923645419774,
+              "l1_per_reference_injected_number": 0.034651656026444023,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.010438517437332841,
+              "shape_hellinger": 0.010315813892836832,
+              "shape_jensen_shannon_nats": 0.00010639906400954514
+            },
+            "joint_histogram": {
+              "reference_number": 2294.1508561177925,
+              "model_number": 2688.3211280362675,
+              "number_ratio": 1.171815323681677,
+              "absolute_l1_counts": 1149.9365247783408,
+              "l1_per_reference_surviving_number": 0.5012471266707744,
+              "l1_per_reference_injected_number": 0.10104604159655642,
+              "model_number_in_reference_empty_bins_fraction": 0.0007434098242009155,
+              "reference_number_in_model_empty_bins_fraction": 0.007456556627077538,
+              "shape_total_variation": 0.19721671324309514,
+              "shape_hellinger": 0.22468609758539154,
+              "shape_jensen_shannon_nats": 0.046280176038074786
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 394.29358191683787,
+              "cdf_supremum_per_reference_surviving_number": 0.17186907341571653,
+              "cdf_supremum_per_reference_injected_number": 0.03464696078533887,
+              "conditional_shape_ks": 0.017203042159324722,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 394.1702719184891,
+              "cdf_supremum_per_reference_surviving_number": 0.17181532368168315,
+              "cdf_supremum_per_reference_injected_number": 0.03463612541577373,
+              "conditional_shape_ks": 0.08819931856637464,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 397.0756641976973,
+              "cdf_supremum_per_reference_surviving_number": 0.17308175839388196,
+              "cdf_supremum_per_reference_injected_number": 0.034891425062991886,
+              "conditional_shape_ks": 0.10767935563078546,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.010438517437332817
+          },
+          {
+            "index": 2,
+            "minimum_final_mass_msun": 100000000.0,
+            "reference": {
+              "represented_number": 11380.322342261152,
+              "surviving_number": 43.38763547525109,
+              "removed_number": 11336.934706785898,
+              "bound_mass_msun": 18493470718.573765
+            },
+            "model": {
+              "represented_number": 11380.322342261145,
+              "surviving_number": 45.17950523898837,
+              "removed_number": 11335.142837022155,
+              "bound_mass_msun": 18799740622.9424
+            },
+            "mass_histogram": {
+              "reference_number": 43.3876354752511,
+              "model_number": 45.179505238988334,
+              "number_ratio": 1.041299087726487,
+              "absolute_l1_counts": 1.9686131193478467,
+              "l1_per_reference_surviving_number": 0.04537267582767377,
+              "l1_per_reference_injected_number": 0.0001729839507302307,
+              "model_number_in_reference_empty_bins_fraction": 0.0,
+              "reference_number_in_model_empty_bins_fraction": 0.0,
+              "shape_total_variation": 0.008572924191038408,
+              "shape_hellinger": 0.008855406860592505,
+              "shape_jensen_shannon_nats": 7.839506097290683e-05
+            },
+            "joint_histogram": {
+              "reference_number": 43.387635475251095,
+              "model_number": 45.17950523898838,
+              "number_ratio": 1.041299087726488,
+              "absolute_l1_counts": 16.12947877342677,
+              "l1_per_reference_surviving_number": 0.371752887585387,
+              "l1_per_reference_injected_number": 0.0014173129976757766,
+              "model_number_in_reference_empty_bins_fraction": 0.0030485451516767486,
+              "reference_number_in_model_empty_bins_fraction": 0.006042765905923127,
+              "shape_total_variation": 0.17964831576813134,
+              "shape_hellinger": 0.1866895404884851,
+              "shape_jensen_shannon_nats": 0.032677658761370576
+            },
+            "mass_exact_cdf": {
+              "absolute_cdf_supremum_counts": 1.9151797620917321,
+              "cdf_supremum_per_reference_surviving_number": 0.044141141620501013,
+              "cdf_supremum_per_reference_injected_number": 0.0001682887096246525,
+              "conditional_shape_ks": 0.016933060549204938,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "vmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 3.156411580229072,
+              "cdf_supremum_per_reference_surviving_number": 0.07274910341748246,
+              "cdf_supremum_per_reference_injected_number": 0.00027735695750090027,
+              "conditional_shape_ks": 0.08233667599207067,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "rmax_exact_cdf": {
+              "absolute_cdf_supremum_counts": 3.856372981102986,
+              "cdf_supremum_per_reference_surviving_number": 0.0888818424618395,
+              "cdf_supremum_per_reference_injected_number": 0.00033886324702616153,
+              "conditional_shape_ks": 0.05959281928273241,
+              "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+            },
+            "mass_histogram_tail_counts": {
+              "reference": [
+                0.0,
+                0.0
+              ],
+              "model": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_number_outside_interior_bins": {
+              "reference": 0.0,
+              "model": 0.0
+            },
+            "binned_mass_shape_cdf_supremum": 0.008535572061638574
+          }
+        ]
+      }
+    }
+  },
+  "ledgers": {
+    "full": {
+      "surviving": {
+        "number": 10752.859388551004,
+        "fraction_of_infall_number": 0.9448642195854001,
+        "infall_mass_msun": 201920943528.6182
+      },
+      "merged": {
+        "number": 392.5951126641874,
+        "fraction_of_infall_number": 0.03449771463908976,
+        "infall_mass_msun": 6296714241.704995
+      },
+      "disrupted": {
+        "number": 234.8678410460962,
+        "fraction_of_infall_number": 0.020638065775510153,
+        "infall_mass_msun": 11536832086.644627
+      },
+      "unresolved": {
+        "number": 0.0,
+        "fraction_of_infall_number": 0.0,
+        "infall_mass_msun": 0.0
+      },
+      "source_number": 11380.32234226114,
+      "number_closure_relative_error": 1.2786909536233357e-14
+    },
+    "no_friction": {
+      "surviving": {
+        "number": 10752.990304656185,
+        "fraction_of_infall_number": 0.9448757233109736,
+        "infall_mass_msun": 202643979569.82285
+      },
+      "merged": {
+        "number": 392.62234374783674,
+        "fraction_of_infall_number": 0.034500107460912345,
+        "infall_mass_msun": 6426550229.205988
+      },
+      "disrupted": {
+        "number": 234.70969385728478,
+        "fraction_of_infall_number": 0.020624169228114077,
+        "infall_mass_msun": 10683960057.939547
+      },
+      "unresolved": {
+        "number": 0.0,
+        "fraction_of_infall_number": 0.0,
+        "infall_mass_msun": 0.0
+      },
+      "source_number": 11380.32234226114,
+      "number_closure_relative_error": 1.4545109597465442e-14
+    },
+    "no_heating": {
+      "surviving": {
+        "number": 10945.597559450778,
+        "fraction_of_infall_number": 0.9618003102428712,
+        "infall_mass_msun": 202966907727.84143
+      },
+      "merged": {
+        "number": 434.72478281050326,
+        "fraction_of_infall_number": 0.03819968975712888,
+        "infall_mass_msun": 16787582129.124073
+      },
+      "disrupted": {
+        "number": 0.0,
+        "fraction_of_infall_number": 0.0,
+        "infall_mass_msun": 0.0
+      },
+      "unresolved": {
+        "number": 0.0,
+        "fraction_of_infall_number": 0.0,
+        "infall_mass_msun": 0.0
+      },
+      "source_number": 11380.32234226114,
+      "number_closure_relative_error": 1.2307400428624606e-14
+    }
+  },
+  "cohorts": [
+    {
+      "z_acc": 0.2,
+      "infall_number": 529.8032842158451,
+      "orbit_survival_probability": 0.999997784720166,
+      "orbit_number_weighted_retained_fraction": 0.39117611679488407,
+      "reference_number_weighted_retained_fraction": 0.6415894578923099
+    },
+    {
+      "z_acc": 0.30000000000000004,
+      "infall_number": 514.1072016648426,
+      "orbit_survival_probability": 0.999999994163758,
+      "orbit_number_weighted_retained_fraction": 0.37893412301763846,
+      "reference_number_weighted_retained_fraction": 0.5220966728544539
+    },
+    {
+      "z_acc": 0.4,
+      "infall_number": 499.2756740928619,
+      "orbit_survival_probability": 0.9999999337618005,
+      "orbit_number_weighted_retained_fraction": 0.3700320449858429,
+      "reference_number_weighted_retained_fraction": 0.42884863414694807
+    },
+    {
+      "z_acc": 0.5,
+      "infall_number": 485.3323338093957,
+      "orbit_survival_probability": 0.9999998183129404,
+      "orbit_number_weighted_retained_fraction": 0.362157896177865,
+      "reference_number_weighted_retained_fraction": 0.3553240829687359
+    },
+    {
+      "z_acc": 0.6,
+      "infall_number": 473.1000758747474,
+      "orbit_survival_probability": 0.9866950962391128,
+      "orbit_number_weighted_retained_fraction": 0.30479407261904384,
+      "reference_number_weighted_retained_fraction": 0.2967954141494225
+    },
+    {
+      "z_acc": 0.7000000000000001,
+      "infall_number": 462.73815030033217,
+      "orbit_survival_probability": 0.9741973647063973,
+      "orbit_number_weighted_retained_fraction": 0.2554644826281288,
+      "reference_number_weighted_retained_fraction": 0.24978550800553648
+    },
+    {
+      "z_acc": 0.8,
+      "infall_number": 452.851419715509,
+      "orbit_survival_probability": 0.9682215506362918,
+      "orbit_number_weighted_retained_fraction": 0.2219972016038709,
+      "reference_number_weighted_retained_fraction": 0.21170712903490965
+    },
+    {
+      "z_acc": 0.9,
+      "infall_number": 445.1571439832232,
+      "orbit_survival_probability": 0.9682198439015356,
+      "orbit_number_weighted_retained_fraction": 0.20251269984080095,
+      "reference_number_weighted_retained_fraction": 0.18061564818488238
+    },
+    {
+      "z_acc": 1.0,
+      "infall_number": 436.1633738325367,
+      "orbit_survival_probability": 0.9682145977590964,
+      "orbit_number_weighted_retained_fraction": 0.18565618520413363,
+      "reference_number_weighted_retained_fraction": 0.15503600002584086
+    },
+    {
+      "z_acc": 1.1,
+      "infall_number": 425.5251752413544,
+      "orbit_survival_probability": 0.9682028705512319,
+      "orbit_number_weighted_retained_fraction": 0.16617452893172283,
+      "reference_number_weighted_retained_fraction": 0.13383974280824054
+    },
+    {
+      "z_acc": 1.2000000000000002,
+      "infall_number": 414.61996043169404,
+      "orbit_survival_probability": 0.968177586520572,
+      "orbit_number_weighted_retained_fraction": 0.1489004534386386,
+      "reference_number_weighted_retained_fraction": 0.11615661177268773
+    },
+    {
+      "z_acc": 1.3000000000000003,
+      "infall_number": 398.19165036217584,
+      "orbit_survival_probability": 0.9681231507219626,
+      "orbit_number_weighted_retained_fraction": 0.1335741310863052,
+      "reference_number_weighted_retained_fraction": 0.10130929732395166
+    },
+    {
+      "z_acc": 1.4000000000000001,
+      "infall_number": 380.98886788020826,
+      "orbit_survival_probability": 0.9680040959204121,
+      "orbit_number_weighted_retained_fraction": 0.11994681004263393,
+      "reference_number_weighted_retained_fraction": 0.08876849825107662
+    },
+    {
+      "z_acc": 1.5000000000000002,
+      "infall_number": 364.15601113192696,
+      "orbit_survival_probability": 0.967736127017946,
+      "orbit_number_weighted_retained_fraction": 0.10775667733339808,
+      "reference_number_weighted_retained_fraction": 0.07811578222836231
+    },
+    {
+      "z_acc": 1.6,
+      "infall_number": 348.0132606392706,
+      "orbit_survival_probability": 0.9671141081202148,
+      "orbit_number_weighted_retained_fraction": 0.09699734400791983,
+      "reference_number_weighted_retained_fraction": 0.06901884423010549
+    },
+    {
+      "z_acc": 1.7000000000000002,
+      "infall_number": 332.6428100367579,
+      "orbit_survival_probability": 0.9656212468524067,
+      "orbit_number_weighted_retained_fraction": 0.08682971828370414,
+      "reference_number_weighted_retained_fraction": 0.06121145601318909
+    },
+    {
+      "z_acc": 1.8000000000000003,
+      "infall_number": 317.57933700085493,
+      "orbit_survival_probability": 0.962586813557956,
+      "orbit_number_weighted_retained_fraction": 0.07674677860458295,
+      "reference_number_weighted_retained_fraction": 0.05447896586225806
+    },
+    {
+      "z_acc": 1.9000000000000001,
+      "infall_number": 302.81485633529934,
+      "orbit_survival_probability": 0.9594339380391705,
+      "orbit_number_weighted_retained_fraction": 0.06759239976286861,
+      "reference_number_weighted_retained_fraction": 0.04864751119462837
+    },
+    {
+      "z_acc": 2.0,
+      "infall_number": 288.7005449759449,
+      "orbit_survival_probability": 0.9563897129730864,
+      "orbit_number_weighted_retained_fraction": 0.059625490181320503,
+      "reference_number_weighted_retained_fraction": 0.04357537836686931
+    },
+    {
+      "z_acc": 2.1,
+      "infall_number": 275.17298172140727,
+      "orbit_survival_probability": 0.9534490635426766,
+      "orbit_number_weighted_retained_fraction": 0.05212979049443709,
+      "reference_number_weighted_retained_fraction": 0.03914620227746766
+    },
+    {
+      "z_acc": 2.2,
+      "infall_number": 261.9814344751833,
+      "orbit_survival_probability": 0.950609154955575,
+      "orbit_number_weighted_retained_fraction": 0.045693511735224464,
+      "reference_number_weighted_retained_fraction": 0.035263938881304684
+    },
+    {
+      "z_acc": 2.3000000000000003,
+      "infall_number": 249.0708879353889,
+      "orbit_survival_probability": 0.9478634257093629,
+      "orbit_number_weighted_retained_fraction": 0.040153736792939765,
+      "reference_number_weighted_retained_fraction": 0.03184899185799099
+    },
+    {
+      "z_acc": 2.4000000000000004,
+      "infall_number": 236.66199390921167,
+      "orbit_survival_probability": 0.9452060011625513,
+      "orbit_number_weighted_retained_fraction": 0.03537518773771288,
+      "reference_number_weighted_retained_fraction": 0.02883512124226111
+    },
+    {
+      "z_acc": 2.5000000000000004,
+      "infall_number": 224.88446626242785,
+      "orbit_survival_probability": 0.9426307882758016,
+      "orbit_number_weighted_retained_fraction": 0.03124457600478421,
+      "reference_number_weighted_retained_fraction": 0.026166815813403046
+    },
+    {
+      "z_acc": 2.6,
+      "infall_number": 213.56838069005846,
+      "orbit_survival_probability": 0.9401287773209674,
+      "orbit_number_weighted_retained_fraction": 0.02766664758218671,
+      "reference_number_weighted_retained_fraction": 0.02379734517459769
+    },
+    {
+      "z_acc": 2.7,
+      "infall_number": 202.71238827662057,
+      "orbit_survival_probability": 0.9376855740307009,
+      "orbit_number_weighted_retained_fraction": 0.024561083560687955,
+      "reference_number_weighted_retained_fraction": 0.02168722839604388
+    },
+    {
+      "z_acc": 2.8000000000000003,
+      "infall_number": 192.2783851861246,
+      "orbit_survival_probability": 0.9352772278964542,
+      "orbit_number_weighted_retained_fraction": 0.021859933549727702,
+      "reference_number_weighted_retained_fraction": 0.01980299138541886
+    },
+    {
+      "z_acc": 2.9000000000000004,
+      "infall_number": 182.26540389001013,
+      "orbit_survival_probability": 0.9328632986307575,
+      "orbit_number_weighted_retained_fraction": 0.019505477871993963,
+      "reference_number_weighted_retained_fraction": 0.018116147446594146
+    },
+    {
+      "z_acc": 3.0000000000000004,
+      "infall_number": 172.78540257117513,
+      "orbit_survival_probability": 0.9303751042360435,
+      "orbit_number_weighted_retained_fraction": 0.017448368340832705,
+      "reference_number_weighted_retained_fraction": 0.0166023417035993
+    },
+    {
+      "z_acc": 3.1,
+      "infall_number": 163.72976103953337,
+      "orbit_survival_probability": 0.8966790583180217,
+      "orbit_number_weighted_retained_fraction": 0.015545791233309975,
+      "reference_number_weighted_retained_fraction": 0.01524065116815372
+    },
+    {
+      "z_acc": 3.2,
+      "infall_number": 155.12304280858004,
+      "orbit_survival_probability": 0.8631702693520275,
+      "orbit_number_weighted_retained_fraction": 0.01388022346346983,
+      "reference_number_weighted_retained_fraction": 0.014013079915456165
+    },
+    {
+      "z_acc": 3.3000000000000003,
+      "infall_number": 146.99265693845456,
+      "orbit_survival_probability": 0.8296187254690885,
+      "orbit_number_weighted_retained_fraction": 0.012416177509703436,
+      "reference_number_weighted_retained_fraction": 0.012904071401027036
+    },
+    {
+      "z_acc": 3.4000000000000004,
+      "infall_number": 139.17499524764304,
+      "orbit_survival_probability": 0.7956696964660921,
+      "orbit_number_weighted_retained_fraction": 0.011122015200633604,
+      "reference_number_weighted_retained_fraction": 0.011900134850558198
+    },
+    {
+      "z_acc": 3.5000000000000004,
+      "infall_number": 131.76344715252293,
+      "orbit_survival_probability": 0.7607927605119171,
+      "orbit_number_weighted_retained_fraction": 0.00996862467308997,
+      "reference_number_weighted_retained_fraction": 0.010989579952021874
+    },
+    {
+      "z_acc": 3.6,
+      "infall_number": 124.74068882441355,
+      "orbit_survival_probability": 0.7244109166593318,
+      "orbit_number_weighted_retained_fraction": 0.008925180326560492,
+      "reference_number_weighted_retained_fraction": 0.010162197750923219
+    },
+    {
+      "z_acc": 3.7,
+      "infall_number": 118.06580729795863,
+      "orbit_survival_probability": 0.6862932486170182,
+      "orbit_number_weighted_retained_fraction": 0.007981603961996887,
+      "reference_number_weighted_retained_fraction": 0.00940905901681048
+    },
+    {
+      "z_acc": 3.8000000000000003,
+      "infall_number": 111.76541427612716,
+      "orbit_survival_probability": 0.648938599745507,
+      "orbit_number_weighted_retained_fraction": 0.007163391977485528,
+      "reference_number_weighted_retained_fraction": 0.00872234396350501
+    },
+    {
+      "z_acc": 3.9000000000000004,
+      "infall_number": 105.7503147889372,
+      "orbit_survival_probability": 0.6125185215895652,
+      "orbit_number_weighted_retained_fraction": 0.006453474196679542,
+      "reference_number_weighted_retained_fraction": 0.008095190736153687
+    },
+    {
+      "z_acc": 4.0,
+      "infall_number": 100.07335744458139,
+      "orbit_survival_probability": 0.5770441443660116,
+      "orbit_number_weighted_retained_fraction": 0.00583581360545393,
+      "reference_number_weighted_retained_fraction": 0.007521277591754812
+    }
+  ],
+  "no_heating_bank_configuration": {
+    "host_m200_msun": 1000000000000.0,
+    "z_obs": 0.0,
+    "host_mode": "growing",
+    "cosmology": {
+      "omega_m": 0.315,
+      "omega_b": 0.049,
+      "h": 0.674
+    },
+    "physics": {
+      "structure_model": "shells",
+      "dynamical_friction": true,
+      "coulomb_log": 1.3,
+      "extended_friction": true,
+      "tidal_stripping": true,
+      "stripping_efficiency": 3.0,
+      "tidal_heating": false,
+      "heating_efficiency": 5.3,
+      "adiabatic_index": 1.5,
+      "heating_memory_decay": 1.0,
+      "merger_radius_fraction": 0.01,
+      "merger_radius_kpc": 0.0,
+      "disruption_density_fraction": 0.001,
+      "resolution_mass_fraction": 1e-06,
+      "resolution_mass_msun": 0.0,
+      "maximum_expansion": 1000000.0,
+      "satellite_force_fraction": 1.0,
+      "recoil_correction": false,
+      "promote_at_tidal_boundary": true
+    },
+    "integration": {
+      "rtol": 2e-06,
+      "atol": 1e-09,
+      "max_step": 0.1
+    },
+    "axes": {
+      "z_acc": [
+        0.2,
+        0.3,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "concentration": [
+        2.3,
+        3.7,
+        6.0,
+        10.0,
+        16.0,
+        27.0,
+        45.0
+      ],
+      "mass_ratio": [
+        0.0,
+        0.001,
+        0.01,
+        0.15
+      ],
+      "eta": [
+        0.04691007703066802,
+        0.23076534494715845,
+        0.5,
+        0.7692346550528415,
+        0.9530899229693319
+      ]
+    },
+    "eta_weights": [
+      0.03177866312878996,
+      0.25488800353787666,
+      0.42666666666666664,
+      0.2548880035378768,
+      0.031778663128790005
+    ],
+    "orbit_prior": "Beta(2,2) circularity; speed Vvir at infall Rvir; inward radial component",
+    "mass_scaling": "exact for DF-off at fixed concentration and accretion epoch; mass-ratio dependence retained for DF",
+    "position_angles": "isotropic orientation in a spherical host; stored radial distribution suffices",
+    "response_function_sha256": "491c5eb65c9cdaf818f5ae41e31a2d9665906792cfd248df5f4132c8d19c965e",
+    "source_sha256": {
+      "orbital.py": "9cd2faf81ae0404d88169a61cc96cbe8c428cad0a562b921fb6603b45d7a1d16",
+      "orbital_profiles.py": "74c0e04780e3f70718414325eba286d6d96ae8a09a676ead8fb4bbe7339ba91a",
+      "orbital_shells.py": "4a07ce964fd46504f8b1b3efd7603fc1dccaad415d6526cb3bd39be32404c715",
+      "orbital_structure.py": "dbb890f0cebf2910dfa8a2a682c0080ef731dd6b9c59aa2599249eef61f5a1cf",
+      "cosmological_host.py": "5713d711c6e02cc374a67935cfda447ea9f99f810ece10f9da37f002cfdd0e8b",
+      "cosmological.py": "285c8fba1fbfffd54a831b9c33692a49c3cadeb6070664f0e404d388180f94be"
+    },
+    "fingerprint": "5981451ccd9d48f07ea53deeaa4cd08b3aefb935913e866c1790bf7c28b70062"
+  },
+  "native_peak_convention": {
+    "schema_version": 1,
+    "reference_totals": {
+      "represented_number": 11380.322342261152,
+      "surviving_number": 11380.322342261152,
+      "removed_number": 0.0,
+      "bound_mass_msun": 33579717081.914898
+    },
+    "model_totals": {
+      "represented_number": 11380.322342261152,
+      "surviving_number": 11380.322342261152,
+      "removed_number": 0.0,
+      "bound_mass_msun": 33579717081.914898
+    },
+    "reference_positive_weight_rows": 14976,
+    "model_positive_weight_rows": 14976,
+    "injected_number_relative_difference": 0.0,
+    "normalization": "absolute expected number per host; conditional-shape statistics separately normalize surviving selections",
+    "histogram_convention": "left-closed right-open; last edge belongs to overflow; both tails retained on every axis",
+    "marginalization": "positions, velocities and host-centric radii are integrated out by summing expected number weights",
+    "selection": "each final bound-mass threshold is applied separately to each model's final mass",
+    "quantile_interpretation": "weighted 16/50/84 percentiles of the predicted population, not statistical error bars",
+    "empty_support_warning": "empty-bin fractions and fine-bin shape distances are sensitive to deterministic quadrature resolution",
+    "selections": [
+      {
+        "index": 0,
+        "minimum_final_mass_msun": 0.0,
+        "reference": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 11380.322342261152,
+          "removed_number": 0.0,
+          "bound_mass_msun": 33579717081.914898
+        },
+        "model": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 11380.322342261152,
+          "removed_number": 0.0,
+          "bound_mass_msun": 33579717081.914898
+        },
+        "mass_histogram": {
+          "reference_number": 11380.322342261146,
+          "model_number": 11380.322342261146,
+          "number_ratio": 1.0,
+          "absolute_l1_counts": 0.0,
+          "l1_per_reference_surviving_number": 0.0,
+          "l1_per_reference_injected_number": 0.0,
+          "model_number_in_reference_empty_bins_fraction": 0.0,
+          "reference_number_in_model_empty_bins_fraction": 0.0,
+          "shape_total_variation": 0.0,
+          "shape_hellinger": 0.0,
+          "shape_jensen_shannon_nats": 0.0
+        },
+        "joint_histogram": {
+          "reference_number": 11380.32234226115,
+          "model_number": 11380.32234226115,
+          "number_ratio": 1.0,
+          "absolute_l1_counts": 27.311246160417852,
+          "l1_per_reference_surviving_number": 0.002399865780514561,
+          "l1_per_reference_injected_number": 0.0023998657805145607,
+          "model_number_in_reference_empty_bins_fraction": 0.0,
+          "reference_number_in_model_empty_bins_fraction": 0.0,
+          "shape_total_variation": 0.0011999328902572756,
+          "shape_hellinger": 0.0018202297686387566,
+          "shape_jensen_shannon_nats": 3.313153223008256e-06
+        },
+        "mass_exact_cdf": {
+          "absolute_cdf_supremum_counts": 0.0,
+          "cdf_supremum_per_reference_surviving_number": 0.0,
+          "cdf_supremum_per_reference_injected_number": 0.0,
+          "conditional_shape_ks": 0.0,
+          "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+        },
+        "vmax_exact_cdf": {
+          "absolute_cdf_supremum_counts": 21.60700839340916,
+          "cdf_supremum_per_reference_surviving_number": 0.001898628856334844,
+          "cdf_supremum_per_reference_injected_number": 0.0018986288563348436,
+          "conditional_shape_ks": 0.0018986288563348497,
+          "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+        },
+        "rmax_exact_cdf": {
+          "absolute_cdf_supremum_counts": 29.96513868551483,
+          "cdf_supremum_per_reference_surviving_number": 0.0026330658995693326,
+          "cdf_supremum_per_reference_injected_number": 0.002633065899569332,
+          "conditional_shape_ks": 0.0026330658995693534,
+          "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+        },
+        "mass_histogram_tail_counts": {
+          "reference": [
+            0.0,
+            0.0
+          ],
+          "model": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint_number_outside_interior_bins": {
+          "reference": 0.0,
+          "model": 0.0
+        },
+        "binned_mass_shape_cdf_supremum": 0.0
+      },
+      {
+        "index": 1,
+        "minimum_final_mass_msun": 1000000.0,
+        "reference": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 2294.150856117793,
+          "removed_number": 9086.171486143357,
+          "bound_mass_msun": 31198732313.30669
+        },
+        "model": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 2294.150856117793,
+          "removed_number": 9086.171486143357,
+          "bound_mass_msun": 31198732313.30669
+        },
+        "mass_histogram": {
+          "reference_number": 2294.150856117793,
+          "model_number": 2294.150856117793,
+          "number_ratio": 1.0,
+          "absolute_l1_counts": 0.0,
+          "l1_per_reference_surviving_number": 0.0,
+          "l1_per_reference_injected_number": 0.0,
+          "model_number_in_reference_empty_bins_fraction": 0.0,
+          "reference_number_in_model_empty_bins_fraction": 0.0,
+          "shape_total_variation": 0.0,
+          "shape_hellinger": 0.0,
+          "shape_jensen_shannon_nats": 0.0
+        },
+        "joint_histogram": {
+          "reference_number": 2294.1508561177925,
+          "model_number": 2294.1508561177925,
+          "number_ratio": 1.0,
+          "absolute_l1_counts": 2.981631713010857,
+          "l1_per_reference_surviving_number": 0.0012996668048484107,
+          "l1_per_reference_injected_number": 0.0002619988804656686,
+          "model_number_in_reference_empty_bins_fraction": 0.0,
+          "reference_number_in_model_empty_bins_fraction": 0.0,
+          "shape_total_variation": 0.0006498334024242053,
+          "shape_hellinger": 0.0022223412443822897,
+          "shape_jensen_shannon_nats": 4.938434811524743e-06
+        },
+        "mass_exact_cdf": {
+          "absolute_cdf_supremum_counts": 0.0,
+          "cdf_supremum_per_reference_surviving_number": 0.0,
+          "cdf_supremum_per_reference_injected_number": 0.0,
+          "conditional_shape_ks": 0.0,
+          "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+        },
+        "vmax_exact_cdf": {
+          "absolute_cdf_supremum_counts": 15.707878265708644,
+          "cdf_supremum_per_reference_surviving_number": 0.006846924745084037,
+          "cdf_supremum_per_reference_injected_number": 0.0013802665507440847,
+          "conditional_shape_ks": 0.006846924745084037,
+          "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+        },
+        "rmax_exact_cdf": {
+          "absolute_cdf_supremum_counts": 18.23868554569748,
+          "cdf_supremum_per_reference_surviving_number": 0.00795008118017197,
+          "cdf_supremum_per_reference_injected_number": 0.0016026510495197135,
+          "conditional_shape_ks": 0.007950081180171986,
+          "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+        },
+        "mass_histogram_tail_counts": {
+          "reference": [
+            0.0,
+            0.0
+          ],
+          "model": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint_number_outside_interior_bins": {
+          "reference": 0.0,
+          "model": 0.0
+        },
+        "binned_mass_shape_cdf_supremum": 0.0
+      },
+      {
+        "index": 2,
+        "minimum_final_mass_msun": 100000000.0,
+        "reference": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 43.38763547525109,
+          "removed_number": 11336.934706785898,
+          "bound_mass_msun": 18493470718.573765
+        },
+        "model": {
+          "represented_number": 11380.322342261152,
+          "surviving_number": 43.38763547525109,
+          "removed_number": 11336.934706785898,
+          "bound_mass_msun": 18493470718.573765
+        },
+        "mass_histogram": {
+          "reference_number": 43.3876354752511,
+          "model_number": 43.3876354752511,
+          "number_ratio": 1.0,
+          "absolute_l1_counts": 0.0,
+          "l1_per_reference_surviving_number": 0.0,
+          "l1_per_reference_injected_number": 0.0,
+          "model_number_in_reference_empty_bins_fraction": 0.0,
+          "reference_number_in_model_empty_bins_fraction": 0.0,
+          "shape_total_variation": 0.0,
+          "shape_hellinger": 0.0,
+          "shape_jensen_shannon_nats": 0.0
+        },
+        "joint_histogram": {
+          "reference_number": 43.387635475251095,
+          "model_number": 43.387635475251095,
+          "number_ratio": 1.0,
+          "absolute_l1_counts": 0.02988398026943684,
+          "l1_per_reference_surviving_number": 0.000688767201579424,
+          "l1_per_reference_injected_number": 2.625934430561938e-06,
+          "model_number_in_reference_empty_bins_fraction": 0.0,
+          "reference_number_in_model_empty_bins_fraction": 0.0,
+          "shape_total_variation": 0.0003443836007897133,
+          "shape_hellinger": 0.0007312814229659972,
+          "shape_jensen_shannon_nats": 5.347717711541919e-07
+        },
+        "mass_exact_cdf": {
+          "absolute_cdf_supremum_counts": 0.0,
+          "cdf_supremum_per_reference_surviving_number": 0.0,
+          "cdf_supremum_per_reference_injected_number": 0.0,
+          "conditional_shape_ks": 0.0,
+          "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+        },
+        "vmax_exact_cdf": {
+          "absolute_cdf_supremum_counts": 0.2985623228115236,
+          "cdf_supremum_per_reference_surviving_number": 0.006881276648086244,
+          "cdf_supremum_per_reference_injected_number": 2.6234961878259276e-05,
+          "conditional_shape_ks": 0.0068812766480862465,
+          "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+        },
+        "rmax_exact_cdf": {
+          "absolute_cdf_supremum_counts": 0.42200756674787776,
+          "cdf_supremum_per_reference_surviving_number": 0.009726447687811814,
+          "cdf_supremum_per_reference_injected_number": 3.708221560480239e-05,
+          "conditional_shape_ks": 0.009726447687811834,
+          "convention": "right-continuous weighted CDF over exact support points; no histogram binning"
+        },
+        "mass_histogram_tail_counts": {
+          "reference": [
+            0.0,
+            0.0
+          ],
+          "model": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint_number_outside_interior_bins": {
+          "reference": 0.0,
+          "model": 0.0
+        },
+        "binned_mass_shape_cdf_supremum": 0.0
+      }
+    ]
+  },
+  "physical_peak_check": {
+    "maximum_enclosed_peak_mass_fraction": 1.0000000000000027,
+    "violating_components_above_roundoff": 0,
+    "criterion": "Vmax**2*rmax/G <= total retained mass, preserved by full-profile homology"
+  },
+  "performance": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "interpolation": "transport",
+    "source_cells": 14976,
+    "response_nodes": 1260,
+    "expanded_quadrature_components": 93188,
+    "offline_bank": {
+      "fresh_nodes": 1260,
+      "wall_s": 251.96273193199886,
+      "sum_fresh_worker_s": 1504.604308933045,
+      "workers": 6
+    },
+    "operator_compile_s": 0.0095015480001166,
+    "operator": {
+      "slices": {
+        "injected": [
+          0,
+          1
+        ],
+        "outcomes": [
+          1,
+          5
+        ],
+        "bound_mass": [
+          5,
+          6
+        ],
+        "mass": [
+          6,
+          40
+        ],
+        "vmax_rmax": [
+          40,
+          904
+        ],
+        "radius": [
+          904,
+          951
+        ],
+        "mass_radius": [
+          951,
+          2549
+        ]
+      },
+      "shape": [
+        2549,
+        14976
+      ],
+      "nnz": 285695,
+      "histogram_tails": "explicit underflow and overflow",
+      "spatial_orientation": "isotropic"
+    },
+    "fresh_source": {
+      "median_s": 0.007721066001977306,
+      "min_s": 0.007408196001051692,
+      "samples_s": [
+        0.007855186999222497,
+        0.008046044000366237,
+        0.007721066001977306,
+        0.007408196001051692,
+        0.007524081000156002
+      ]
+    },
+    "existing_bank_projection": {
+      "median_s": 0.10965575099908165,
+      "min_s": 0.10657736099892645,
+      "samples_s": [
+        0.11015210600089631,
+        0.10965575099908165,
+        0.11074725900107296,
+        0.10663981499965303,
+        0.10657736099892645
+      ]
+    },
+    "direct_four_histograms_from_components": {
+      "median_s": 0.008285953997983597,
+      "min_s": 0.008077511000010418,
+      "samples_s": [
+        0.008501377000357024,
+        0.008206555001379456,
+        0.008385643999645254,
+        0.008077511000010418,
+        0.008285953997983597
+      ]
+    },
+    "fresh_source_to_four_histograms_with_existing_bank": {
+      "median_s": 0.1242532369979017,
+      "min_s": 0.12276539300000877,
+      "samples_s": [
+        0.1239874159982719,
+        0.1242532369979017,
+        0.1253698809996422,
+        0.12276539300000877,
+        0.1252749790000962
+      ]
+    },
+    "prepared_all_observables": {
+      "median_s": 0.00023610299998836127,
+      "min_s": 0.00023170249001850608,
+      "samples_s": [
+        0.00023910379997687414,
+        0.00023433303998899647,
+        0.00023462629000277956,
+        0.00023897930997918593,
+        0.00023328216000663814,
+        0.00023610299998836127,
+        0.00024302589998114854,
+        0.00023170249001850608,
+        0.0002393655899868463
+      ]
+    },
+    "prepared_mass_and_vmax_rmax": {
+      "median_s": 9.849521000433015e-05,
+      "min_s": 9.726966000016546e-05,
+      "samples_s": [
+        0.00010132925999641884,
+        9.849521000433015e-05,
+        9.851514001638861e-05,
+        9.937873001035769e-05,
+        9.790642001462401e-05,
+        9.76585399985197e-05,
+        9.726966000016546e-05,
+        9.770462002052227e-05,
+        0.00010317832999135135
+      ]
+    },
+    "reference_prepared_mass_and_vmax_rmax": {
+      "median_s": 2.5598710017220583e-05,
+      "min_s": 2.510656999220373e-05,
+      "samples_s": [
+        2.5587689997337293e-05,
+        2.5451490000705234e-05,
+        2.5138019991572947e-05,
+        2.637137000419898e-05,
+        2.5598710017220583e-05,
+        2.759920997050358e-05,
+        2.9074529993522447e-05,
+        2.729025000007823e-05,
+        2.510656999220373e-05
+      ]
+    },
+    "scope": "prepared operations change only source counts on fixed cells and fixed physical response; fresh host/orbit physics needs a new bank",
+    "cache_fairness": "the reference receives its own compiled mass-and-structure operator; compare cached with cached and fresh with fresh"
+  }
+}

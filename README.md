@@ -22,6 +22,13 @@ For an existing checkout:
 git submodule update --init --recursive
 ```
 
+## Spatial subhalo distribution
+
+The [subhalo-transport prototype](subhalo-transport/README.md) computes the joint
+distribution of bound mass and host-centric radius from orbital responses in a
+growing spherical host. The package includes the precomputed responses, a
+Cartesian orbit example and the comparison with SASHIMI-C.
+
 ## Compatibility revisions
 
 [`compatibility.toml`](compatibility.toml) is the authoritative record of the

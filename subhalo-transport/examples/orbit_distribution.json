@@ -1,0 +1,44 @@
+{
+  "host_m200_msun": 1000000000000.0,
+  "z_obs": 0.0,
+  "interpolation": "mixture",
+  "cosmology": {
+    "omega_m": 0.315,
+    "omega_b": 0.049,
+    "h": 0.674
+  },
+  "source": {
+    "z_min": 0.2,
+    "z_max": 4.0,
+    "dz": 0.1,
+    "n_mass": 128,
+    "logm_min": 6.0,
+    "logm_max": 10.0,
+    "n_concentration": 3,
+    "sigma_logc": 0.128,
+    "n_herm_eps": 40
+  },
+  "build": {
+    "z_nodes": [0.2, 0.5, 1.0, 2.0, 3.0, 4.0],
+    "concentration_nodes": [2.3, 5.0, 10.0, 20.0, 45.0],
+    "mass_ratio_nodes": [0.0, 0.001, 0.01, 0.15],
+    "circularity_order": 3,
+    "host_mode": "growing",
+    "rtol": 0.000002,
+    "atol": 0.000000001,
+    "max_step": 0.1,
+    "workers": 6
+  },
+  "physics": {
+    "structure_model": "shells",
+    "dynamical_friction": true,
+    "tidal_stripping": true,
+    "tidal_heating": true
+  },
+  "bins": {
+    "log10_mass": [3.0, 11.0, 0.2],
+    "log10_vmax": [-1.0, 2.36, 0.12],
+    "log10_rmax": [-3.0, 2.1, 0.15],
+    "log10_radius": [-2.0, 3.0, 0.1]
+  }
+}

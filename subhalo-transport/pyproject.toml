@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subhalo-transport"
+version = "0.5.0"
+description = "Conservative subhalo population transport with orbital evolution and absorbing events"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+test = ["numpy>=2.0", "pytest>=7", "matplotlib>=3.7", "h5py>=3.9", "threadpoolctl>=3"]
+comparison = ["numpy>=2.0", "scipy>=1.17", "matplotlib>=3.7", "threadpoolctl>=3"]
+spectra = ["camb==2.0.5"]
+
+[project.scripts]
+subhalo-population = "subhalo_transport.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+

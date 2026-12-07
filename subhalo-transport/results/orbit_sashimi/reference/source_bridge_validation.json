@@ -1,0 +1,35 @@
+{
+  "source_initial_structure": {
+    "m200_acc_msun": {
+      "maximum_relative_error": 0.0,
+      "maximum_absolute_error": 0.0
+    },
+    "mvir_acc_msun": {
+      "maximum_relative_error": 1.8525171176814965e-15,
+      "maximum_absolute_error": 9.5367431640625e-06
+    },
+    "z_acc": {
+      "maximum_relative_error": 0.0,
+      "maximum_absolute_error": 0.0
+    },
+    "rs_acc_kpc": {
+      "maximum_relative_error": 2.5531990912131576e-15,
+      "maximum_absolute_error": 1.3322676295501878e-14
+    },
+    "rhos_acc_msun_kpc3": {
+      "maximum_relative_error": 5.991279008591512e-15,
+      "maximum_absolute_error": 4.470348358154297e-07
+    },
+    "weight": {
+      "maximum_relative_error": 3.4503712681538315e-15,
+      "maximum_absolute_error": 2.4158453015843406e-13
+    },
+    "source_Na": {
+      "maximum_relative_error": 3.089374323260913e-15,
+      "maximum_absolute_error": 1.9099388737231493e-11
+    }
+  },
+  "native_G_kpc_kms2_msun": 4.299517044718082e-06,
+  "orbit_G_kpc_kms2_msun": 4.3010473293148015e-06,
+  "velocity_factor_orbit_over_native": 1.0001779442249286
+}

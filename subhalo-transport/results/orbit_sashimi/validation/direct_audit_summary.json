@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "scope": "Independent numerical validation against direct orbital responses; no SASHIMI outputs enter these errors.",
+  "projection_structural_coordinates": "profile_homology; node enclosed peak-mass fraction retained, so Vmax^2*rmax <= G*m.",
+  "reduced_source_design": "24 representative initial states: 3 weighted-midpoint-quantile states in each of 8 log infall-mass strata. Exact total source number is preserved per stratum; source-shape resolution remains finite.",
+  "interpretation": "These are paired errors on two declared deterministic designs, not rigorous full-source uncertainty intervals or Poisson errors.",
+  "refined_source_audit": {
+    "source_states": 24,
+    "circularity_nodes": 5,
+    "injected_number": 11381.996183444893,
+    "host_Rvir_kpc": 276.9995400568999,
+    "direct": {
+      "0": {
+        "expected_number": 10222.438261692156,
+        "summed_bound_mass_msun": 37937835766.5358,
+        "conditional_vmax_mean_km_s": 2.5810591649748718,
+        "conditional_rmax_mean_kpc": 0.13911071846011142,
+        "inside_Rvir_expected_number": 6549.774841682718,
+        "fraction_of_survivors_inside_Rvir": 0.6407253019299244
+      },
+      "1000000": {
+        "expected_number": 2741.836238671667,
+        "summed_bound_mass_msun": 35743049878.01741,
+        "conditional_vmax_mean_km_s": 4.757511069610668,
+        "conditional_rmax_mean_kpc": 0.2855292289162331,
+        "inside_Rvir_expected_number": 818.9897566199355,
+        "fraction_of_survivors_inside_Rvir": 0.29870119340778356
+      },
+      "10000000": {
+        "expected_number": 353.3723040099515,
+        "summed_bound_mass_msun": 28730447492.86172,
+        "conditional_vmax_mean_km_s": 9.649999434720597,
+        "conditional_rmax_mean_kpc": 0.6444877348352728,
+        "inside_Rvir_expected_number": 93.49689421478885,
+        "fraction_of_survivors_inside_Rvir": 0.2645846693524568
+      },
+      "100000000": {
+        "expected_number": 49.17852621429395,
+        "summed_bound_mass_msun": 20269502698.43096,
+        "conditional_vmax_mean_km_s": 18.052632952869715,
+        "conditional_rmax_mean_kpc": 1.3399033264315048,
+        "inside_Rvir_expected_number": 12.580845819318018,
+        "fraction_of_survivors_inside_Rvir": 0.2558199032743958
+      }
+    },
+    "methods": {
+      "mixture": {
+        "survival_probability": 0.9190804048150126,
+        "survival_probability_error_percentage_points": 2.095690372293768,
+        "relative_to_direct_by_final_mass_cut": {
+          "0": {
+            "expected_number_ratio": 1.0233341001515432,
+            "bound_mass_relative_bias": 0.017907966701177003,
+            "inside_Rvir_number_ratio": 1.3979329843244743,
+            "inside_Rvir_fraction_error_percentage_points": 23.454215307471003
+          },
+          "1000000": {
+            "expected_number_ratio": 1.147425427205386,
+            "bound_mass_relative_bias": 0.029143301435323066,
+            "inside_Rvir_number_ratio": 3.089622477086063,
+            "inside_Rvir_fraction_error_percentage_points": 50.55985015474055
+          },
+          "10000000": {
+            "expected_number_ratio": 1.1037392080495352,
+            "bound_mass_relative_bias": 0.03120583009973288,
+            "inside_Rvir_number_ratio": 3.4102036485547877,
+            "inside_Rvir_fraction_error_percentage_points": 55.28979372244005
+          },
+          "100000000": {
+            "expected_number_ratio": 0.9921625910319734,
+            "bound_mass_relative_bias": 0.014234709832938952,
+            "inside_Rvir_number_ratio": 3.189319817650825,
+            "inside_Rvir_fraction_error_percentage_points": 56.651657124831175
+          }
+        },
+        "local_and_pooled_response_errors": {
+          "mass_fraction": {
+            "source_weighted_median_absolute_conditional_mean_error": 0.09508378402594952,
+            "source_weighted_p90_absolute_conditional_mean_error": 0.3427583765080957,
+            "source_weighted_median_conditional_log_Wasserstein_dex": 0.15197169047548123,
+            "pooled_conditional_ratio_mean_bias": -0.006066930651901115,
+            "pooled_conditional_log_Wasserstein_dex": 0.11394598360436364
+          },
+          "vmax_ratio": {
+            "source_weighted_median_absolute_conditional_mean_error": 0.0023307202421470885,
+            "source_weighted_p90_absolute_conditional_mean_error": 0.022233958574634727,
+            "source_weighted_median_conditional_log_Wasserstein_dex": 0.028776487928382225,
+            "pooled_conditional_ratio_mean_bias": -0.015981265113516052,
+            "pooled_conditional_log_Wasserstein_dex": 0.025250518851507316
+          },
+          "rmax_ratio": {
+            "source_weighted_median_absolute_conditional_mean_error": 0.03949865697822941,
+            "source_weighted_p90_absolute_conditional_mean_error": 0.059127022986261046,
+            "source_weighted_median_conditional_log_Wasserstein_dex": 0.09455002231784825,
+            "pooled_conditional_ratio_mean_bias": -0.01415359473848632,
+            "pooled_conditional_log_Wasserstein_dex": 0.05908285837113032
+          },
+          "radius_over_host_virial_radius": {
+            "source_weighted_median_absolute_conditional_mean_error": 0.14072223566579045,
+            "source_weighted_p90_absolute_conditional_mean_error": 0.20757816503355997,
+            "source_weighted_median_conditional_log_Wasserstein_dex": 0.09192461408141392,
+            "pooled_conditional_ratio_mean_bias": -0.15847752885276,
+            "pooled_conditional_log_Wasserstein_dex": 0.10149413019813831
+          }
+        },
+        "peak_bound": {
+          "maximum_Mpeak_over_m": 1.0000000000000004,
+          "violating_survivor_weight_fraction": 0.0,
+          "roundoff_tolerance": 1e-10
+        }
+      },
+      "log_transport": {
+        "survival_probability": 0.9190804048150123,
+        "survival_probability_error_percentage_points": 2.095690372293735,
+        "relative_to_direct_by_final_mass_cut": {
+          "0": {
+            "expected_number_ratio": 1.0233341001515432,
+            "bound_mass_relative_bias": -0.005746965393905512,
+            "inside_Rvir_number_ratio": 1.4315372475898271,
+            "inside_Rvir_fraction_error_percentage_points": 25.558230186251794
+          },
+          "1000000": {
+            "expected_number_ratio": 1.0001944426766693,
+            "bound_mass_relative_bias": -0.006524595460737137,
+            "inside_Rvir_number_ratio": 2.902837768834483,
+            "inside_Rvir_fraction_error_percentage_points": 56.82113476173492
+          },
+          "10000000": {
+            "expected_number_ratio": 1.054201073614027,
+            "bound_mass_relative_bias": -0.0029796445024760088,
+            "inside_Rvir_number_ratio": 3.4858452842067345,
+            "inside_Rvir_fraction_error_percentage_points": 61.02970254401821
+          },
+          "100000000": {
+            "expected_number_ratio": 1.0,
+            "bound_mass_relative_bias": -0.014685930985835038,
+            "inside_Rvir_number_ratio": 3.554473578023323,
+            "inside_Rvir_fraction_error_percentage_points": 65.34851836469262
+          }
+        },
+        "local_and_pooled_response_errors": {
+          "mass_fraction": {
+            "source_weighted_median_absolute_conditional_mean_error": 0.03661889567033305,
+            "source_weighted_p90_absolute_conditional_mean_error": 0.11989510765906153,
+            "source_weighted_median_conditional_log_Wasserstein_dex": 0.016141785687673074,
+            "pooled_conditional_ratio_mean_bias": -0.02192072432406733,
+            "pooled_conditional_log_Wasserstein_dex": 0.05360530735413529
+          },
+          "vmax_ratio": {
+            "source_weighted_median_absolute_conditional_mean_error": 0.0029396979481906005,
+            "source_weighted_p90_absolute_conditional_mean_error": 0.039647269476436264,
+            "source_weighted_median_conditional_log_Wasserstein_dex": 0.0016707834940212101,
+            "pooled_conditional_ratio_mean_bias": -0.01903548752792339,
+            "pooled_conditional_log_Wasserstein_dex": 0.013799217127915177
+          },
+          "rmax_ratio": {
+            "source_weighted_median_absolute_conditional_mean_error": 0.013117659254308522,
+            "source_weighted_p90_absolute_conditional_mean_error": 0.07154075126972181,
+            "source_weighted_median_conditional_log_Wasserstein_dex": 0.006138033290651884,
+            "pooled_conditional_ratio_mean_bias": -0.027645815835598442,
+            "pooled_conditional_log_Wasserstein_dex": 0.027473444831214684
+          },
+          "radius_over_host_virial_radius": {
+            "source_weighted_median_absolute_conditional_mean_error": 0.169058992567082,
+            "source_weighted_p90_absolute_conditional_mean_error": 0.2575003038852204,
+            "source_weighted_median_conditional_log_Wasserstein_dex": 0.08145538033040801,
+            "pooled_conditional_ratio_mean_bias": -0.1797217678576657,
+            "pooled_conditional_log_Wasserstein_dex": 0.0995438402622971
+          }
+        },
+        "peak_bound": {
+          "maximum_Mpeak_over_m": 0.9731767213624639,
+          "violating_survivor_weight_fraction": 0.0,
+          "roundoff_tolerance": 1e-10
+        }
+      }
+    }
+  },
+  "coarse_source_audit": {
+    "source_states": 24,
+    "circularity_nodes": 3,
+    "direct_survival_probability": 0.9444444444444446,
+    "methods": {
+      "mixture": {
+        "survival_probability": 0.8968180927178953,
+        "relative_to_direct_by_final_mass_cut": {
+          "0": {
+            "expected_number_ratio": 0.949572098171888,
+            "bound_mass_relative_bias": 0.02644827168680486,
+            "inside_Rvir_number_ratio": 1.3194886321681218,
+            "inside_Rvir_fraction_error_percentage_points": 27.498444184681546
+          },
+          "1000000": {
+            "expected_number_ratio": 1.4592135455866395,
+            "bound_mass_relative_bias": 0.05882858342452546,
+            "inside_Rvir_number_ratio": 2.589687168041698,
+            "inside_Rvir_fraction_error_percentage_points": 43.0039784087161
+          },
+          "10000000": {
+            "expected_number_ratio": 1.418369492990319,
+            "bound_mass_relative_bias": 0.07506937317472517,
+            "inside_Rvir_number_ratio": 2.731999219803417,
+            "inside_Rvir_fraction_error_percentage_points": 47.57665528963692
+          },
+          "100000000": {
+            "expected_number_ratio": 1.2880186116454526,
+            "bound_mass_relative_bias": 0.08067406194792248,
+            "inside_Rvir_number_ratio": 2.6193317321999174,
+            "inside_Rvir_fraction_error_percentage_points": 50.516826054359434
+          }
+        }
+      },
+      "log_transport": {
+        "survival_probability": 0.8968180927178941,
+        "relative_to_direct_by_final_mass_cut": {
+          "0": {
+            "expected_number_ratio": 0.949572098171888,
+            "bound_mass_relative_bias": -0.020784593179564492,
+            "inside_Rvir_number_ratio": 1.345227139076842,
+            "inside_Rvir_fraction_error_percentage_points": 29.411764705882383
+          },
+          "1000000": {
+            "expected_number_ratio": 0.9998104626679646,
+            "bound_mass_relative_bias": -0.020941644150797356,
+            "inside_Rvir_number_ratio": 1.8011530709702515,
+            "inside_Rvir_fraction_error_percentage_points": 44.4905333820749
+          },
+          "10000000": {
+            "expected_number_ratio": 1.0,
+            "bound_mass_relative_bias": -0.022848335711924905,
+            "inside_Rvir_number_ratio": 1.9466580896036494,
+            "inside_Rvir_fraction_error_percentage_points": 48.629910648376594
+          },
+          "100000000": {
+            "expected_number_ratio": 0.987220544560855,
+            "bound_mass_relative_bias": -0.023522211525695114,
+            "inside_Rvir_number_ratio": 2.0199294541993837,
+            "inside_Rvir_fraction_error_percentage_points": 51.12598895429503
+          }
+        }
+      }
+    }
+  },
+  "direct_circularity_change": {
+    "coarse_eta_nodes": 3,
+    "refined_eta_nodes": 5,
+    "survival_probability_change": -0.04632094335237025,
+    "N_ge_1e6_ratio_five_over_three": 1.2141615241022143,
+    "N_ge_1e7_ratio_five_over_three": 1.234038603351747
+  },
+  "refined_broad_interior_design": {
+    "source_states": 24,
+    "equal_source_weights": true,
+    "direct_fraction_inside_Rvir": 0.7688182731604081,
+    "log_transport_fraction_inside_Rvir": 0.8286456058758231,
+    "log_transport_inside_Rvir_number_ratio": 1.093717966976882,
+    "log_transport_median_absolute_local_radius_mean_error": 0.1717621537928884,
+    "log_transport_p90_absolute_local_radius_mean_error": 0.8151393457021155
+  },
+  "ode_refinement": {
+    "source_states": 6,
+    "eta_nodes": 5,
+    "rtol_atol_reduction": 10,
+    "max_step_factor": 0.5,
+    "maximum_absolute_mean_relative_change": {
+      "mass_fraction": 7.953922840275851e-05,
+      "vmax_ratio": 1.8669182955233232e-05,
+      "rmax_ratio": 1.6920575411027983e-05,
+      "radius_over_host_virial_radius": 1.90690668818716e-05
+    }
+  },
+  "assessment": {
+    "internal_distribution": "Refined log transport improves the source-weighted local mass and rmax errors and distribution shifts; mixture retains a slightly smaller local Vmax mean error. Log transport is selected on direct-model accuracy, not agreement with SASHIMI.",
+    "mass_bias_convention": "Pooled mean retained mass fraction is not summed physical bound mass. The latter multiplies by each source initial mass; report the physical bound_mass_relative_bias for the mass budget.",
+    "spatial_accuracy": "Current orbital-radius interpolation is inadequate for a precise Rvir selection. The reduced-source direct inside fraction is 0.6407 versus 0.8963 for log transport; the broad design also shows a 0.0598 inside-fraction excess. Use Rvir-selected output only as provisional sensitivity.",
+    "likely_spatial_mechanism": "Inference: orbital phase varies rapidly with accretion time, so interpolation of instantaneous radius between sparse redshift nodes misses turning points. No new ODE computations were used for this assessment.",
+    "remaining_numerics": "Sparse high-mass-ratio merger boundaries and orbit-quadrature convergence remain separate limitations.",
+    "resolved_spatial_selection": "At final m>=1e6 the reduced-source direct inside fraction is about 0.299, while log transport gives about 0.867; the selected inside number ratio is 2.903. This reinforces the provisional status of radius cuts even when the all-position internal observables agree."
+  },
+  "files": {
+    "full_details": "results/orbit_sashimi/validation/{full_heldout,refined_heldout,full_reduced_source,refined_reduced_source}/validation.json",
+    "reproduction_script": "benchmarks/validate_orbital_response_bank.py"
+  }
+}

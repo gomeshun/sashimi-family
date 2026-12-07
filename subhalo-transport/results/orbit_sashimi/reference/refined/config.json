@@ -1,0 +1,17 @@
+{
+  "M0_msun": 1000000000000.0,
+  "redshift": 0.0,
+  "dz": 0.1,
+  "zmax": 4.0,
+  "N_ma": 128,
+  "N_herm": 3,
+  "N_hermNa": 40,
+  "sigmalogc": 0.128,
+  "logmamin": 6.0,
+  "logmamax": 10.0,
+  "Na_model": 3,
+  "ct_th": 0.0,
+  "profile_change": true,
+  "M0_at_redshift": false,
+  "method": "picard_table"
+}

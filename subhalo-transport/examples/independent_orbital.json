@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "host": {
+    "kind": "nfw",
+    "mass_msun": 1000000000000.0,
+    "concentration": 10.0,
+    "virial_radius_kpc": 210.0
+  },
+  "physics": {
+    "structure_model": "shells",
+    "dynamical_friction": true,
+    "coulomb_log": 1.3,
+    "tidal_stripping": true,
+    "stripping_efficiency": 3.0,
+    "tidal_heating": true,
+    "heating_efficiency": 5.3,
+    "adiabatic_index": 1.5,
+    "heating_memory_decay": 1.0,
+    "merger_radius_fraction": 0.01,
+    "disruption_density_fraction": 0.001,
+    "resolution_mass_fraction": 1e-06
+  },
+  "max_age_gyr": 11.0,
+  "integration": {
+    "rtol": 2e-07,
+    "atol": 1e-09,
+    "max_step": 0.05
+  },
+  "response_age_step_gyr": 0.05,
+  "output_times_gyr": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0
+  ],
+  "cells": [
+    {
+      "name": "wide_00",
+      "family": "wide",
+      "mass_msun": 10000000.0,
+      "scale_radius_kpc": 0.22621564245334785,
+      "virial_radius_kpc": 4.524312849066957,
+      "position_kpc": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        130.0,
+        0.0
+      ]
+    },
+    {
+      "name": "wide_01",
+      "family": "wide",
+      "mass_msun": 100000000.0,
+      "scale_radius_kpc": 0.48736682752934185,
+      "virial_radius_kpc": 9.747336550586837,
+      "position_kpc": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        130.0,
+        0.0
+      ]
+    },
+    {
+      "name": "wide_02",
+      "family": "wide",
+      "mass_msun": 1000000000.0,
+      "scale_radius_kpc": 1.0500000000000003,
+      "virial_radius_kpc": 21.000000000000004,
+      "position_kpc": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        130.0,
+        0.0
+      ]
+    },
+    {
+      "name": "wide_03",
+      "family": "wide",
+      "mass_msun": 10000000000.0,
+      "scale_radius_kpc": 2.262156424533478,
+      "virial_radius_kpc": 45.24312849066956,
+      "position_kpc": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        130.0,
+        0.0
+      ]
+    },
+    {
+      "name": "compact_00",
+      "family": "compact",
+      "mass_msun": 19952623149.688828,
+      "scale_radius_kpc": 1.4239431041493156,
+      "virial_radius_kpc": 56.95772416597262,
+      "position_kpc": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        140.0,
+        0.0
+      ]
+    },
+    {
+      "name": "compact_01",
+      "family": "compact",
+      "mass_msun": 42986623470.8229,
+      "scale_radius_kpc": 1.8390932391643033,
+      "virial_radius_kpc": 73.56372956657214,
+      "position_kpc": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        140.0,
+        0.0
+      ]
+    },
+    {
+      "name": "compact_02",
+      "family": "compact",
+      "mass_msun": 92611872812.87938,
+      "scale_radius_kpc": 2.3752802569737916,
+      "virial_radius_kpc": 95.01121027895167,
+      "position_kpc": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        140.0,
+        0.0
+      ]
+    },
+    {
+      "name": "compact_03",
+      "family": "compact",
+      "mass_msun": 199526231496.88828,
+      "scale_radius_kpc": 3.0677924202109694,
+      "virial_radius_kpc": 122.71169680843877,
+      "position_kpc": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        140.0,
+        0.0
+      ]
+    },
+    {
+      "name": "diffuse_00",
+      "family": "diffuse",
+      "mass_msun": 1000000.0,
+      "scale_radius_kpc": 0.5250000000000001,
+      "virial_radius_kpc": 2.1000000000000005,
+      "position_kpc": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        35.0,
+        0.0
+      ]
+    },
+    {
+      "name": "diffuse_01",
+      "family": "diffuse",
+      "mass_msun": 10000000.0,
+      "scale_radius_kpc": 1.1310782122667393,
+      "virial_radius_kpc": 4.524312849066957,
+      "position_kpc": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        35.0,
+        0.0
+      ]
+    },
+    {
+      "name": "diffuse_02",
+      "family": "diffuse",
+      "mass_msun": 100000000.0,
+      "scale_radius_kpc": 2.4368341376467093,
+      "virial_radius_kpc": 9.747336550586837,
+      "position_kpc": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        35.0,
+        0.0
+      ]
+    },
+    {
+      "name": "diffuse_03",
+      "family": "diffuse",
+      "mass_msun": 1000000000.0,
+      "scale_radius_kpc": 5.250000000000001,
+      "virial_radius_kpc": 21.000000000000004,
+      "position_kpc": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "velocity_km_s": [
+        0.0,
+        35.0,
+        0.0
+      ]
+    }
+  ],
+  "initial": {
+    "power_laws": [
+      {
+        "family": "wide",
+        "slope": -0.9,
+        "number": 0.5
+      },
+      {
+        "family": "compact",
+        "slope": -0.6,
+        "number": 0.2
+      },
+      {
+        "family": "diffuse",
+        "slope": -0.8,
+        "number": 0.3
+      }
+    ]
+  },
+  "accretion": {
+    "time_edges_gyr": [
+      0.0,
+      3.0,
+      7.0,
+      11.0
+    ],
+    "intervals": [
+      {
+        "power_laws": [
+          {
+            "family": "wide",
+            "slope": -0.9,
+            "rate_per_gyr": 0.025
+          },
+          {
+            "family": "compact",
+            "slope": -0.6,
+            "rate_per_gyr": 0.015
+          },
+          {
+            "family": "diffuse",
+            "slope": -0.8,
+            "rate_per_gyr": 0.03
+          }
+        ]
+      },
+      {
+        "power_laws": [
+          {
+            "family": "wide",
+            "slope": -0.9,
+            "rate_per_gyr": 0.020000000000000004
+          },
+          {
+            "family": "compact",
+            "slope": -0.6,
+            "rate_per_gyr": 0.012
+          },
+          {
+            "family": "diffuse",
+            "slope": -0.8,
+            "rate_per_gyr": 0.024
+          }
+        ]
+      },
+      {
+        "power_laws": [
+          {
+            "family": "wide",
+            "slope": -0.9,
+            "rate_per_gyr": 0.010000000000000002
+          },
+          {
+            "family": "compact",
+            "slope": -0.6,
+            "rate_per_gyr": 0.006
+          },
+          {
+            "family": "diffuse",
+            "slope": -0.8,
+            "rate_per_gyr": 0.012
+          }
+        ]
+      }
+    ]
+  }
+}
